@@ -197,7 +197,7 @@ export function ContactFooter({ currentRoute }: { currentRoute: PortfolioRoute }
                   </div>
                 </div>
                 <span className="font-data text-[11px] text-[#565A52] shrink-0 hidden sm:inline">
-                  ai-subscription-paradox · muleguard
+                  ai-subscription-paradox · React &amp; Python builds
                 </span>
               </a>
 

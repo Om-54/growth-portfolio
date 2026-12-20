@@ -362,9 +362,9 @@ export const TOOLKIT_BENTO: ToolkitCard[] = [
     spanClass: 'lg:col-span-4',
     methods: ['First-session onboarding flows', 'Wireframing', 'Interactive model prototyping'],
     tools: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python'],
-    proofSummary: 'Built interactive React/TS apps (AI Paradox, MuleGuard AI) and reached SIH 2025 National Finals.',
+    proofSummary: 'Built interactive React/TS apps (AI Paradox, ComplyLens, Hiring Wallah) and reached SIH 2025 National Finals.',
     artifactLinks: [
-      { label: 'MuleGuard AI (GitHub)', href: 'https://github.com/Om-54/muleguard', kind: 'external' },
+      { label: 'Hiring Wallah (Live)', href: 'https://hiring-wallah-sih1632.vercel.app/', kind: 'external' },
       { label: 'Hackathons & Builds', href: '#experience', kind: 'anchor' },
     ],
   },
@@ -406,7 +406,7 @@ export const ABOUT_STORY = {
   identityCards: [
     {
       title: 'Systems Thinking',
-      detail: "B.Tech Electronics & Computer Vision ('27) · React/TS & Python builder (MuleGuard AI, AI Paradox).",
+      detail: "B.Tech Electronics & Computer Vision ('27) · React/TS & Python builder (AI Paradox, ComplyLens, Hiring Wallah).",
     },
     {
       title: 'Distribution Velocity',
@@ -437,21 +437,21 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'lemon-ideas',
-    role: 'Intern, Content Creation & Innopreneurs S11 Contributor',
+    role: 'Intern — Graphics Designing & Content Creation',
     organization: 'Lemon Ideas Innovations Pvt. Ltd.',
-    tenure: 'Nov 2024 – Feb 2025 (Internship) · Apr 2025 (Innopreneurs S11)',
+    tenure: 'Apr 2025 – Oct 2025 (Internship · Letter dated 3 Nov 2025)',
     location: 'Nagpur, IN',
     summary:
-      'Produced social outreach video and campaign content promoting Lemon Ideas initiatives (Gupshup, What an Idea Contest, Ideathon) and contributed to executing the INNOPRENEURS Season 11 Finale.',
+      'Produced Instagram Reels, edited raw video footage into brand-aligned content, and supported campaign deliverables across Instagram, YouTube, and LinkedIn.',
     highlights: [
-      'Certified Internship Tenure: 19 Nov 2024 to 28 Feb 2025 (Experience Certificate issued 10 Mar 2025) plus INNOPRENEURS Season 11 Finale & Grand Finale (19 Apr 2025; Appreciation Letter issued 21 Apr 2025).',
+      'Experience Letter tenure: 1 Apr 2025 to 31 Oct 2025 (issued 3 Nov 2025, signed by Deepak Menaria, Founder & CEO, Lemon Ideas); also contributed to INNOPRENEURS Season 11 Finale (19 Apr 2025).',
       'Reported campaign deliverable volume across Instagram, YouTube, and LinkedIn: 120+ videos and 50+ graphics/posts.',
       'Packaged incubator storytelling natively per channel using Adobe Premiere Pro, CapCut, Photoshop, and Canva.',
     ],
     epistemicNote:
-      'Dates verified directly against official Lemon Ideas certificates; 120+ videos / 50+ creatives represent reported campaign deliverables (no fabricated view multipliers claimed).',
+      'Experience Letter details (1 Apr 2025 – 31 Oct 2025, Deepak Menaria) updated per candidate; scan skipped in gallery on request. 120+ videos / 50+ creatives represent reported campaign deliverables.',
     logoPath: 'assets/lemon-ideas/lemon-ideas-logo-sm.webp',
-    credentialIds: ['lemon-exp', 'lemon-appreciation'],
+    credentialIds: ['lemon-appreciation'],
   },
 ];
 
@@ -466,17 +466,6 @@ export const BUILDS_AND_ACHIEVEMENTS: BuildAchievementItem[] = [
     tags: ['Live Team Build', 'Competitive Audit', 'GTM Strategy'],
     linkUrl: 'https://hiring-wallah-sih1632.vercel.app/',
     linkLabel: 'Open Hiring Wallah Live',
-  },
-  {
-    id: 'muleguard',
-    category: 'AI / Fintech Build',
-    title: 'MuleGuard AI — Fintech Risk & Graph Prototype',
-    subtitle: 'React · TypeScript · Tailwind · FastAPI',
-    summary:
-      'Built an interactive fintech investigation prototype for spotting suspicious transactions and mule-account networks using explainability scores, network graph visualization, and analyst workflows over mock banking data.',
-    tags: ['React + TS', 'FastAPI', 'Network Graph UX'],
-    linkUrl: 'https://github.com/Om-54/muleguard',
-    linkLabel: 'MuleGuard Repo',
   },
   {
     id: 'sih-2025',
@@ -558,22 +547,6 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     fullWidth: 1600,
     fullHeight: 1190,
     aspectOrientation: 'landscape',
-  },
-  {
-    id: 'lemon-exp',
-    title: 'Internship Experience Certificate',
-    issuer: 'Lemon Ideas Innovations Pvt. Ltd.',
-    issuedOrValid: 'Issued 10-March-2025 · Tenure: 19 Nov 2024 – 28 Feb 2025',
-    signatoryOrInstructor: 'Signed: Authorized Signatory, Lemon Ideas Innovations Pvt. Ltd.',
-    verifiedSummary:
-      'Designated "Intern - Content Creation" for video content creation across outreach campaigns promoting Gupshup, What an Idea Contest, and Ideathon; notes intern as "enthusiastic, sincere, hardworking, eager to learn".',
-    imagePath: 'assets/certificates/lemon-experience-certificate.jpg',
-    thumbPath: 'assets/certificates/thumb-lemon-experience-certificate.webp',
-    thumbWidth: 254,
-    thumbHeight: 360,
-    fullWidth: 1189,
-    fullHeight: 1683,
-    aspectOrientation: 'portrait',
   },
   {
     id: 'lemon-appreciation',
@@ -776,14 +749,6 @@ export const EXPERIENCE_ARCS: Record<string, ExperienceArc> = {
     contribution: 'Tech-team platform build (Hiring Wallah), competitive benchmarking, two-sided GTM, and live pitch for MGI Ideathon & IIT Patna Showdown.',
     output: 'Live Vercel platform (hiring-wallah-sih1632.vercel.app); pitch cites deck benchmarks (36-day cycle; 75%+ noise — sources unarchived).',
     learning: 'In two-sided marketplaces, improving supply signal quality beats pouring more applicants into a noisy funnel.',
-  },
-  muleguard: {
-    id: 'muleguard',
-    badge: 'BUILD · PROTOTYPE',
-    context: 'Fintech investigation workflow inspecting suspicious transactions & mule-account networks.',
-    contribution: 'Built interactive React/TS/Tailwind graph UI connected to FastAPI/Python over mock banking data.',
-    output: 'Inspectable public repo (Om-54/muleguard) showing working prototype fluency.',
-    learning: 'Trust-sensitive users act on risk scores only when the reasoning behind the flag is transparent.',
   },
   'sih-2025': {
     id: 'sih-2025',

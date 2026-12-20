@@ -19,8 +19,8 @@ type EvidenceFilter = 'all' | 'experience' | 'builds' | 'credentials';
 const FILTER_TABS: Array<{ id: EvidenceFilter; label: string }> = [
   { id: 'all', label: 'All Evidence' },
   { id: 'experience', label: 'Applied Experience (2)' },
-  { id: 'builds', label: 'Builds & Hackathons (6)' },
-  { id: 'credentials', label: 'Verified Credentials (4)' },
+  { id: 'builds', label: 'Builds & Hackathons (5)' },
+  { id: 'credentials', label: 'Verified Credentials (3)' },
 ];
 
 export function ExperienceCredentials() {
@@ -293,9 +293,6 @@ export function ExperienceCredentials() {
                               className="inline-flex items-center gap-1 min-h-[36px] font-data text-[11.5px] font-bold text-[#1D56B8] hover:underline"
                             >
                               <span>{item.linkLabel}</span>
-                              {item.id === 'muleguard' && (
-                                <span className="sr-only"> — GitHub repository</span>
-                              )}
                               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             </a>
                           )}
