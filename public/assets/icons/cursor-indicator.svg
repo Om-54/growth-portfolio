@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Interactive cursor indicator" fill="none">
+  <title>Interactive cursor indicator</title>
+  <style>@keyframes click{0%,100%{transform:scale(1)}50%{transform:scale(.9)}} .cu{animation:click 2s ease-in-out infinite;transform-origin:24px 20px}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <circle cx="24" cy="20" r="10" stroke="#1D56B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path class="cu" d="M22 18L44 29L33 33L29 44L22 18Z" fill="#D7ED91" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/>
+</svg>

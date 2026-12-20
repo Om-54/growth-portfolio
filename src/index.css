@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia");
+  size-adjust: 86%;
+  ascent-override: 104%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Fallback";
+  src: local("Helvetica Neue"), local("Arial");
+  size-adjust: 101%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --color-cream: #f5f2e9;
+  --color-cream-deep: #ebe6d7;
+  --color-paper-card: #faf8f2;
+  --color-ink: #20231f;
+  --color-ink-muted: #565a52;
+  --color-ink-on-dark-muted: #c9d6ce;
+  --color-forest: #173f35;
+  --color-forest-dark: #112f27;
+  --color-lime: #d7ed91;
+  --color-cobalt: #1d56b8;
+  --color-cobalt-soft: #e6eef9;
+  --color-terracotta: #c85a32;
+  --color-terracotta-dark: #9e3e26;
+  --color-terracotta-soft: #fcece6;
+  --color-amber: #f5d66e;
+  --color-amber-ink: #4a3500;
+  --color-mint: #dcece2;
+  --color-lavender: #dcd5f3;
+  --color-lavender-ink: #3b2b6e;
+  --color-coral: #f1a58c;
+  --color-rule: #dad4c4;
+
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-cream);
+    position: relative;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-measure {
+  max-width: 62ch;
+}
+
+.lab-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Display typography scale */
+.hero-display {
+  font-size: clamp(2.55rem, 4.9vw, 4.75rem);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+}
+
+.case-display {
+  font-size: clamp(2.35rem, 4.2vw, 4.05rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.section-heading {
+  font-size: clamp(1.95rem, 3.1vw, 2.8rem);
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+}
+
+/* Dual-scale millimeter coordinate grid for Hero & Lab Headers */
+.lab-grid-surface {
+  position: relative;
+}
+
+.lab-grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(23, 63, 53, 0.105) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 63, 53, 0.105) 1px, transparent 1px),
+    linear-gradient(to right, rgba(23, 63, 53, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 63, 53, 0.055) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 42%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 62% 42%, #000 45%, transparent 100%);
+}
+
+/* Dark Forest coordinate grid for the Growth Playground */
+.lab-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(215, 237, 145, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 237, 145, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Card tiers */
+.specimen-card {
+  background-color: var(--color-paper-card);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 rgba(32, 35, 31, 0.08);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.specimen-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 rgba(23, 63, 53, 0.13);
+}
+
+.editorial-card {
+  background-color: var(--color-paper-card);
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  transition: border-color 0.18s ease;
+}
+
+.editorial-card:hover {
+  border-color: rgba(23, 63, 53, 0.55);
+}
+
+/* Dark Forest (#173F35) simulator range slider */
+input[type="range"].dark-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(245, 242, 233, 0.24);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].dark-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #d7ed91;
+  border: 2px solid #173f35;
+  box-shadow: 0 0 0 1.5px #d7ed91;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].dark-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #f5d66e;
+}
+
+input[type="range"].dark-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #d7ed91;
+  border: 2px solid #173f35;
+  box-shadow: 0 0 0 1.5px #d7ed91;
+}
+
+.dark-surface :focus-visible {
+  outline: 2px solid #d7ed91;
+  outline-offset: 2px;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #ebe6d7;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #bfb9a7;
+  border-radius: 9999px;
+}
+
+/* View Transitions (Progressive Enhancement — MPA + SPA) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-recruiter-mode="true"] ::view-transition-old(root),
+html[data-recruiter-mode="true"] ::view-transition-new(root) {
+  animation-duration: 0.01ms !important;
+}
+
+/* Recruiter Mode calm overrides */
+html[data-recruiter-mode="true"] .lab-decorative-ambient {
+  display: none !important;
+}
+
+html[data-recruiter-mode="true"] .ambient-anim,
+html[data-recruiter-mode="true"] .ambient-anim * {
+  animation-play-state: paused !important;
+  animation: none !important;
+}
+
+/* Off-screen pause via IntersectionObserver */
+[data-in-view="false"] .ambient-anim,
+[data-in-view="false"].ambient-anim {
+  animation-play-state: paused !important;
+}
+
+/* Desktop cursor spotlight border glow (hover-fine only) */
+.bento-spotlight {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(23, 63, 53, 0.22),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 1.5px;
+  }
+
+  .bento-spotlight:hover::after {
+    opacity: 1;
+  }
+
+  html[data-recruiter-mode="true"] .bento-spotlight::after {
+    display: none;
+  }
+}
+
+/* Lightweight GPU keyframes (transform & opacity only) */
+@keyframes gl-float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes gl-rocket-launch {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35% { transform: translate3d(0, 2px, 0) scale(0.94); opacity: 1; }
+  70% { transform: translate3d(6px, -16px, 0) scale(1.06); opacity: 0.9; }
+  71% { transform: translate3d(-6px, 12px, 0) scale(0.85); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes gl-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gl-particles-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.65; }
+  50% { transform: translate3d(0, -5px, 0); opacity: 1; }
+}
+
+@keyframes gl-loop-step {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes gl-bars-wave {
+  0%, 100% { transform: scaleY(0.82); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes gl-scan-sweep {
+  0%, 100% { transform: translate3d(-6px, 0, 0); }
+  50% { transform: translate3d(16px, 0, 0); }
+}
+
+@keyframes gl-flow-scrub {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(88px, 0, 0); }
+}
+
+@keyframes gl-dot-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  50% { transform: translate3d(0, -6px, 0); opacity: 0.85; }
+}
+
+.gl-float-soft {
+  animation: gl-float-soft 3.4s ease-in-out infinite;
+}
+
+.gl-rocket-launching {
+  animation: gl-rocket-launch 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gl-orbit-slow {
+  animation: gl-orbit-slow 18s linear infinite;
+}
+
+.gl-particles-drift {
+  animation: gl-particles-drift 4.2s ease-in-out infinite;
+}
+
+.gl-loop-step {
+  animation: gl-loop-step 2.2s ease-in-out infinite;
+}
+
+.gl-bars-wave {
+  transform-origin: bottom;
+  animation: gl-bars-wave 2.4s ease-in-out infinite;
+}
+
+.gl-scan-sweep {
+  animation: gl-scan-sweep 3.2s ease-in-out infinite;
+}
+
+.gl-flow-scrub {
+  animation: gl-flow-scrub 3.4s ease-in-out infinite alternate;
+}
+
+.gl-dot-drift {
+  animation: gl-dot-drift 5.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

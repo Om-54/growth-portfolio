@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://om-54.github.io/growth-portfolio/sitemap.xml

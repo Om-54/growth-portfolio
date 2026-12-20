@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Floating light bulb" fill="none">
+  <title>Floating light bulb</title>
+  <style>@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}} .ray{animation:glow 2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <path class="ray" d="M32 6V11M12 16L16 20M52 16L48 20" stroke="#C85A32" stroke-width="2" stroke-linecap="round"/>
+        <path d="M32 14C22.6 14 15 21.6 15 31C15 37.3 18.4 42.8 23.5 45.7V50H40.5V45.7C45.6 42.8 49 37.3 49 31C49 21.6 41.4 14 32 14Z" fill="#F5D66E" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/>
+        <path d="M25 54H39M27 58H37" stroke="#20231F" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="Growth research bench illustration" fill="none">
+  <title>Growth research bench illustration</title>
+  <style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="8" y="8" width="344" height="164" rx="14" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M28 136H332" stroke="#20231F" stroke-width="2" stroke-linecap="round"/>
+        <rect x="44" y="42" width="132" height="82" rx="8" fill="#EBE6D7" stroke="#20231F" stroke-width="1.5"/>
+        <rect x="56" y="54" width="108" height="10" rx="3" fill="#173F35"/>
+        <rect x="56" y="72" width="76" height="8" rx="3" fill="#D7ED91"/>
+        <rect x="56" y="88" width="92" height="8" rx="3" fill="#FAF8F2" stroke="#20231F" stroke-width="1"/>
+        <rect x="56" y="102" width="60" height="8" rx="3" fill="#F1A58C"/>
+        <rect x="200" y="34" width="116" height="90" rx="8" fill="#E6EEF9" stroke="#20231F" stroke-width="1.5"/>
+        <path d="M216 106L238 90L260 94L284 68L302 58" stroke="#1D56B8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="302" cy="58" r="5" fill="#D7ED91" stroke="#20231F" stroke-width="1.5"/>
+</svg>

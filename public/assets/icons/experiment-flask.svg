@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Experiment flask" fill="none">
+  <title>Experiment flask</title>
+  <style>@keyframes bub{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-6px);opacity:1}} .b{animation:bub 2.2s ease-in-out infinite} .b2{animation:bub 2.2s ease-in-out .7s infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <path d="M25 10H39M27 10V24L13 48C11.5 50.6 13.4 54 16.5 54H47.5C50.6 54 52.5 50.6 51 48L37 24V10" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/>
+        <path d="M18.5 39H45.5L50.5 48C51.6 50 50.2 52.5 47.8 52.5H16.2C13.8 52.5 12.4 50 13.5 48L18.5 39Z" fill="#D7ED91"/>
+        <circle class="b" cx="27" cy="46" r="2.5" fill="#173F35"/>
+        <circle class="b2" cx="37" cy="44" r="3" fill="#173F35"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F5F2E9" />
+  <rect x="24" y="24" width="752" height="452" rx="16" fill="#F5F2E9" stroke="#20231F" stroke-width="2" />
+  <circle cx="595" cy="212" r="145" fill="#DCECE2" />
+  <circle cx="612" cy="228" r="95" fill="#D7ED91" fill-opacity="0.65" />
+
+  <rect x="54" y="56" width="272" height="30" rx="6" fill="#D7ED91" stroke="#20231F" stroke-width="1.2" />
+  <text x="66" y="75" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#173F35">GROWTH &amp; MONETIZATION CASE STUDY</text>
+
+  <text x="54" y="148" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="800" fill="#20231F">The AI</text>
+  <text x="54" y="198" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="800" fill="#20231F">Subscription</text>
+  <text x="54" y="256" font-family="Georgia, 'Instrument Serif', serif" font-size="56" font-style="italic" fill="#173F35">Paradox.</text>
+  <rect x="56" y="274" width="200" height="7" rx="3.5" fill="#F5D66E" />
+
+  <text x="54" y="320" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700" fill="#20231F">High student AI usage vs. unpaid retention.</text>
+  <text x="54" y="346" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="15" fill="#565A52">3 product bets &amp; ₹199 margin model.</text>
+
+  <rect x="468" y="88" width="270" height="206" rx="10" fill="#F5F2E9" stroke="#20231F" stroke-width="2" />
+  <text x="486" y="118" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#173F35">INDIA GEN-AI USE [R1]</text>
+  <rect x="658" y="102" width="62" height="24" rx="5" fill="#D7ED91" stroke="#20231F" stroke-width="1.2" />
+  <text x="689" y="118" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#20231F">+40pp</text>
+
+  <line x1="496" y1="250" x2="710" y2="250" stroke="#20231F" stroke-opacity="0.2" stroke-width="1.5" />
+  <line x1="520" y1="232" x2="688" y2="174" stroke="#173F35" stroke-width="4" stroke-linecap="round" />
+  <circle cx="520" cy="232" r="7" fill="#F5F2E9" stroke="#173F35" stroke-width="3" />
+  <text x="520" y="216" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="17" font-weight="700" fill="#20231F">44%</text>
+  <circle cx="688" cy="174" r="8" fill="#173F35" />
+  <text x="684" y="156" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="19" font-weight="700" fill="#173F35">84%</text>
+
+  <rect x="468" y="312" width="270" height="44" rx="8" fill="#F1A58C" stroke="#20231F" stroke-width="1.8" />
+  <text x="603" y="339" text-anchor="middle" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="700" fill="#20231F">Worth paying? → Pending n=100</text>
+
+  <line x1="54" y1="404" x2="746" y2="404" stroke="#20231F" stroke-opacity="0.16" stroke-width="1.5" />
+  <text x="54" y="438" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#20231F">Omprakash Rahangdale · India</text>
+  <text x="746" y="438" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#7A2B16">SECONDARY CONDUCTED · FIELDWORK PENDING</text>
+</svg>

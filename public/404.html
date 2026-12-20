@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — The Growth Lab</title>
+    <script>
+      (function () {
+        var pathSegmentsToKeep = 1;
+        var l = window.location;
+        var origin = l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '');
+        var segments = l.pathname.split('/');
+        var base = segments.slice(0, 1 + pathSegmentsToKeep).join('/') + '/';
+        var rest = segments.slice(1 + pathSegmentsToKeep).join('/').replace(/&/g, '~and~');
+        var query = l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '';
+        l.replace(origin + base + '?p=/' + rest + query + l.hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F5F2E9" />
+  <circle cx="975" cy="315" r="225" fill="#DCECE2" />
+  <circle cx="1010" cy="340" r="145" fill="#D7ED91" fill-opacity="0.55" />
+
+  <!-- Editorial top label -->
+  <text x="72" y="88" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="800" letter-spacing="1.4" fill="#173F35">INDEPENDENT GROWTH CASE STUDY · INDIA</text>
+
+  <!-- Left column Title locked strictly inside x=72..690 -->
+  <text x="72" y="168" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="64" font-weight="800" fill="#20231F">The AI</text>
+  <text x="72" y="236" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="64" font-weight="800" fill="#20231F">Subscription</text>
+  <text x="72" y="318" font-family="Georgia, 'Instrument Serif', serif" font-size="78" font-style="italic" fill="#173F35">Paradox.</text>
+  <path d="M74 330 Q 190 322 325 330" stroke="#F5D66E" stroke-width="8" stroke-linecap="round" fill="none" />
+
+  <!-- Left column Question & Summary Lines (max x <= 685) -->
+  <text x="72" y="392" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="700" fill="#20231F">Students are using AI.</text>
+  <text x="72" y="426" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="700" fill="#173F35">But what would make them pay?</text>
+  <text x="72" y="468" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="17.5" fill="#565A52">Secondary research, 5 provisional personas, 3 product</text>
+  <text x="72" y="492" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="17.5" fill="#565A52">experiments, and unit-economics margin modelling.</text>
+
+  <!-- Right Column: Adoption Data Sheet (x=752..1128) -->
+  <rect x="752" y="114" width="376" height="252" rx="12" fill="#F5F2E9" stroke="#20231F" stroke-width="2.5" />
+  <rect x="742" y="104" width="46" height="14" rx="3" transform="rotate(-12 765 111)" fill="#D7ED91" stroke="#20231F" stroke-width="1.5" />
+  <text x="776" y="152" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="800" fill="#173F35">INDIA GEN-AI STUDY USE</text>
+  <rect x="1038" y="132" width="68" height="26" rx="6" fill="#D7ED91" stroke="#20231F" stroke-width="1.5" />
+  <text x="1072" y="150" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#20231F">+40pp</text>
+
+  <!-- Data trajectory cleanly spaced below header -->
+  <line x1="784" y1="322" x2="1096" y2="322" stroke="#20231F" stroke-opacity="0.18" stroke-width="1.5" />
+  <line x1="816" y1="304" x2="1062" y2="232" stroke="#173F35" stroke-width="5" stroke-linecap="round" />
+  <circle cx="816" cy="304" r="8" fill="#F5F2E9" stroke="#173F35" stroke-width="3.5" />
+  <text x="816" y="284" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="23" font-weight="700" fill="#20231F">44%</text>
+  <text x="816" y="346" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="13.5" fill="#565A52">2023</text>
+
+  <circle cx="1062" cy="232" r="9" fill="#173F35" />
+  <text x="1050" y="210" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="26" font-weight="700" fill="#173F35">84%</text>
+  <text x="1062" y="346" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="13.5" font-weight="700" fill="#20231F">2025</text>
+
+  <!-- Unknown Paid Callout -->
+  <rect x="752" y="388" width="376" height="58" rx="10" fill="#F1A58C" stroke="#20231F" stroke-width="2" />
+  <text x="940" y="423" text-anchor="middle" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" fill="#20231F">Paid rate: Unknown · Worth paying?</text>
+
+  <!-- Bottom Author Bar -->
+  <line x1="72" y1="532" x2="1128" y2="532" stroke="#20231F" stroke-opacity="0.16" stroke-width="1.5" />
+  <text x="72" y="572" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="21" font-weight="800" fill="#20231F">Omprakash Rahangdale</text>
+  <text x="1128" y="572" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#7A2B16">STANFORD AI INDEX [R1] · DEC 2026</text>
+</svg>

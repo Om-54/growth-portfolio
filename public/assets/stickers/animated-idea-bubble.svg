@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 68" role="img" aria-label="Animated idea bubble" fill="none">
+  <title>Animated idea bubble</title>
+  <style>@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}} .dot1{animation:pulse 1.5s infinite} .dot2{animation:pulse 1.5s .3s infinite} .dot3{animation:pulse 1.5s .6s infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="8" y="8" width="96" height="42" rx="18" fill="#E6EEF9" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M30 50L22 60L42 50" fill="#E6EEF9" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/>
+        <circle class="dot1" cx="40" cy="29" r="4" fill="#1D56B8"/>
+        <circle class="dot2" cx="56" cy="29" r="4" fill="#1D56B8"/>
+        <circle class="dot3" cx="72" cy="29" r="4" fill="#1D56B8"/>
+</svg>

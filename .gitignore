@@ -1,0 +1,16 @@
+# Dependencies
+node_modules
+apps/ai-subscription-paradox/node_modules
+
+# Build outputs
+dist
+apps/ai-subscription-paradox/dist
+*.local
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo

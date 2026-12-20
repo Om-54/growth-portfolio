@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" role="img" aria-label="Animated bar chart" fill="none">
+  <title>Animated bar chart</title>
+  <style>@keyframes b1{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}} @keyframes b2{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.78)}} .bar{transform-origin:bottom center} .b1{animation:b1 2.6s ease-in-out infinite} .b2{animation:b2 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="4" y="4" width="88" height="64" rx="10" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M16 56H80" stroke="#20231F" stroke-width="1.75" stroke-linecap="round"/>
+        <rect class="bar b1" x="20" y="36" width="11" height="20" rx="2.5" fill="#DCECE2" stroke="#20231F" stroke-width="1.5"/>
+        <rect class="bar b2" x="35" y="28" width="11" height="28" rx="2.5" fill="#F5D66E" stroke="#20231F" stroke-width="1.5"/>
+        <rect class="bar b1" x="50" y="20" width="11" height="36" rx="2.5" fill="#D7ED91" stroke="#20231F" stroke-width="1.5"/>
+        <rect class="bar b2" x="65" y="14" width="11" height="42" rx="2.5" fill="#173F35" stroke="#20231F" stroke-width="1.5"/>
+</svg>

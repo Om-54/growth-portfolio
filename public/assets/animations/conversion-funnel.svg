@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" role="img" aria-label="Conversion funnel" fill="none">
+  <title>Conversion funnel</title>
+  <style>@keyframes drop{0%{transform:translateY(-4px);opacity:0}50%{opacity:1}100%{transform:translateY(10px);opacity:0}} .p{animation:drop 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <path d="M14 14H82L58 44V64L38 68V44L14 14Z" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/>
+        <path d="M23 25H73" stroke="#1D56B8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 36H64" stroke="#173F35" stroke-width="4" stroke-linecap="round"/>
+        <circle class="p" cx="48" cy="56" r="4" fill="#D7ED91" stroke="#20231F" stroke-width="1.5"/>
+</svg>

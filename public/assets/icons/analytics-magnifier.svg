@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Analytics magnifying glass" fill="none">
+  <title>Analytics magnifying glass</title>
+  <style>@keyframes scan{0%,100%{transform:translate(-2px,-1px)}50%{transform:translate(2px,1px)}} .sc{animation:scan 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <g class="sc">
+          <circle cx="28" cy="27" r="16" fill="#DCECE2" stroke="#20231F" stroke-width="2"/>
+          <path d="M20 32L25 27L29 30L35 22" stroke="#173F35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 39L52 51" stroke="#20231F" stroke-width="4" stroke-linecap="round"/>
+        </g>
+</svg>

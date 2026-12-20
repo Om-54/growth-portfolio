@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 84" role="img" aria-label="Floating sticky note" fill="none">
+  <title>Floating sticky note</title>
+  <style>@keyframes bob{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-2px)}} .s{animation:bob 4s ease-in-out infinite;transform-origin:center}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <g class="s">
+          <rect x="8" y="14" width="112" height="60" rx="6" fill="#F5D66E" stroke="#20231F" stroke-width="1.75"/>
+          <rect x="46" y="7" width="36" height="12" rx="3" fill="#FAF8F2" stroke="#20231F" stroke-width="1.25"/>
+          <text x="20" y="39" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4A3500">HYPOTHESIS</text>
+          <text x="20" y="55" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#20231F">Measure margin,</text>
+          <text x="20" y="67" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#20231F">not clicks alone.</text>
+        </g>
+</svg>

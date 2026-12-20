@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="User acquisition icon" fill="none">
+  <title>User acquisition icon</title>
+  <style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <circle cx="28" cy="24" r="9" fill="#E6EEF9" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M13 50C13 41.7 19.7 36 28 36C36.3 36 43 41.7 43 50" fill="#E6EEF9" stroke="#20231F" stroke-width="1.75" stroke-linecap="round"/>
+        <circle cx="48" cy="22" r="9" fill="#D7ED91" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M48 18V26M44 22H52" stroke="#173F35" stroke-width="2" stroke-linecap="round"/>
+</svg>

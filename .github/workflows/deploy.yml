@@ -1,0 +1,62 @@
+name: Deploy The Growth Lab to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install Case Study 01 dependencies
+        run: npm --prefix apps/ai-subscription-paradox ci
+
+      - name: Run unit tests & strict typechecks
+        run: |
+          npm run typecheck
+          npm run test:math
+          npm --prefix apps/ai-subscription-paradox run typecheck
+          npm --prefix apps/ai-subscription-paradox run test:math
+
+      - name: Build Case Study 01 & Growth Lab portfolio
+        run: npm run build:all
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

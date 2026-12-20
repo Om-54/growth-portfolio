@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 48" role="img" aria-label="Margin check sticker" fill="none">
+  <title>Margin check sticker</title>
+  <style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="4" y="6" width="124" height="36" rx="18" fill="#D7ED91" stroke="#20231F" stroke-width="1.75"/>
+        <circle cx="24" cy="24" r="6" fill="#173F35"/>
+        <path d="M21 24L23.5 26.5L27.5 21.5" stroke="#D7ED91" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="74" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#173F35">MARGIN FIRST</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="Network effect map illustration" fill="none">
+  <title>Network effect map illustration</title>
+  <style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="8" y="8" width="344" height="164" rx="14" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M88 90L180 46L272 90L180 134Z" stroke="#1D56B8" stroke-width="1.75" stroke-dasharray="5 4"/>
+        <path d="M88 90H272M180 46V134" stroke="#DAD4C4" stroke-width="1.5"/>
+        <circle cx="180" cy="90" r="24" fill="#173F35" stroke="#20231F" stroke-width="1.75"/>
+        <text x="180" y="94" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#D7ED91">LOOP</text>
+        <circle cx="88" cy="90" r="14" fill="#E6EEF9" stroke="#1D56B8" stroke-width="1.75"/>
+        <circle cx="272" cy="90" r="14" fill="#DCECE2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="180" cy="46" r="14" fill="#F5D66E" stroke="#20231F" stroke-width="1.75"/>
+        <circle cx="180" cy="134" r="14" fill="#FCECE6" stroke="#9E3E26" stroke-width="1.75"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Floating growth arrow" fill="none">
+  <title>Floating growth arrow</title>
+  <style>@keyframes rise{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}} .a{animation:rise 2.8s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <rect x="6" y="6" width="68" height="68" rx="14" fill="#DCECE2" stroke="#20231F" stroke-width="1.75"/>
+        <g class="a">
+          <path d="M22 52L36 38L46 46L58 26" stroke="#173F35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M48 26H58V36" stroke="#173F35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="58" cy="26" r="4" fill="#D7ED91" stroke="#20231F" stroke-width="1.5"/>
+        </g>
+</svg>
