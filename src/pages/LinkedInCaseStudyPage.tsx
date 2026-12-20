@@ -42,8 +42,8 @@ import { assetUrl, navigateToRoute, routeHref } from '../utils/routes';
 const CASE_SECTIONS = [
   { id: 'overview', number: '01', label: 'Overview' },
   { id: 'north-star', number: '02', label: 'North Star' },
-  { id: 'aarrr', number: '03', label: 'AARRR & Loop' },
-  { id: 'journey', number: '04', label: 'Journey & Gaps' },
+  { id: 'aarrr', number: '03', label: 'AARRR' },
+  { id: 'journey', number: '04', label: 'Journey' },
   { id: 'experiment', number: '05', label: 'A/B Spec' },
   { id: 'metrics', number: '06', label: 'Metrics' },
 ] as const;
@@ -107,9 +107,9 @@ export function LinkedInCaseStudyPage() {
 
       {/* Sticky Case Study Sub-Navigation + Reading Progress Bar */}
       <header className="sticky top-0 z-40 bg-[#F5F2E9]/95 backdrop-blur-md border-b border-[#DAD4C4]">
-        <div className="lab-container px-4 sm:px-6 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="lab-container px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Back to Portfolio + Case Title */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <a
               href={routeHref('home')}
               onClick={(e) => {
@@ -124,17 +124,16 @@ export function LinkedInCaseStudyPage() {
               />
               <span>Portfolio</span>
             </a>
-            <span className="text-[#DAD4C4] hidden sm:inline" aria-hidden="true">
+            <span className="text-[#DAD4C4] hidden sm:inline lg:hidden xl:inline" aria-hidden="true">
               /
             </span>
-            <span className="hidden sm:inline text-[14px] font-extrabold text-[#20231F] whitespace-nowrap">
-              <span className="2xl:hidden">LinkedIn Growth Study</span>
-              <span className="hidden 2xl:inline">LinkedIn: A User Growth Case Study</span>
+            <span className="hidden sm:inline lg:hidden xl:inline text-[13.5px] font-extrabold text-[#20231F] whitespace-nowrap">
+              LinkedIn Study
             </span>
           </div>
 
           {/* Center Section Jump Links (Desktop) */}
-          <nav aria-label="Case study sections" className="hidden lg:flex items-center gap-5 h-full">
+          <nav aria-label="Case study sections" className="hidden lg:flex items-center gap-3.5 xl:gap-4 h-full">
             {CASE_SECTIONS.map((sec) => {
               const isActive = activeSection === sec.id;
               return (
@@ -146,13 +145,13 @@ export function LinkedInCaseStudyPage() {
                     scrollToSection(sec.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative h-full inline-flex items-center text-[12.5px] transition-colors whitespace-nowrap ${
+                  className={`relative h-full inline-flex items-center text-[12px] transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-[#1D56B8] font-bold'
                       : 'text-[#565A52] font-medium hover:text-[#20231F]'
                   }`}
                 >
-                  <span className="font-data text-[11px] mr-1 opacity-75">{sec.number}</span>
+                  <span className="font-data text-[10.5px] mr-1 opacity-75">{sec.number}</span>
                   <span>{sec.label}</span>
                   {isActive && (
                     <span
