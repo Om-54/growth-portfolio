@@ -91,9 +91,16 @@
 
 .lab-container {
   width: 100%;
-  max-width: 1240px;
+  max-width: min(100%, 1720px);
   margin-left: auto;
   margin-right: auto;
+}
+
+@media (min-width: 1280px) {
+  .lab-container {
+    padding-left: clamp(2rem, 3vw, 3.75rem);
+    padding-right: clamp(2rem, 3vw, 3.75rem);
+  }
 }
 
 /* Display typography scale */
