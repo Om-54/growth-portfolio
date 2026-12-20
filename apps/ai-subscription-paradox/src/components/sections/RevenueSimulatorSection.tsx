@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 import { SectionHeader } from '../SectionHeader';
 import { AnimatedNumber, EDITORIAL_EASE, SectionReveal } from '../MotionPrimitives';
@@ -245,7 +245,7 @@ export function RevenueSimulatorSection() {
 
                 <AnimatePresence>
                   {advancedOpen && (
-                    <motion.div
+                    <m.div
                       initial={reduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
@@ -310,7 +310,7 @@ Break-even Conv = Base MRR ÷ (MAU × Prop Price)
 Contrib. Margin = MRR − (Subs × Var Cost) − (MRR × Fee %)`}
                         </pre>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -443,14 +443,14 @@ Contrib. Margin = MRR − (Subs × Var Cost) − (MRR × Fee %)`}
                           </div>
                           <div className="space-y-1">
                             <div className="h-1.5 w-full bg-[#0F2C24] rounded-full overflow-hidden sim-bar-track">
-                              <motion.div
+                              <m.div
                                 animate={{ width: `${bPct}%` }}
                                 transition={{ duration: reduced ? 0 : 0.25, ease: EDITORIAL_EASE }}
                                 className="h-full bg-[#F5F2E9]/45 rounded-full sim-bar-fill"
                               />
                             </div>
                             <div className="h-2.5 w-full bg-[#0F2C24] rounded-full overflow-hidden sim-bar-track">
-                              <motion.div
+                              <m.div
                                 animate={{ width: `${pPct}%` }}
                                 transition={{ duration: reduced ? 0 : 0.25, ease: EDITORIAL_EASE }}
                                 style={{ backgroundColor: propFill }}

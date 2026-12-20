@@ -1,15 +1,14 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PROJECT_META } from '../../data/meta';
-import { EDITORIAL_EASE } from '../MotionPrimitives';
 import { DrawnUnderline } from '../illustrations/StickerSystem';
 import { HeroDeskCanvas } from '../illustrations/HeroDeskCanvas';
 
 export function ParadoxHero({ importedCount }: { importedCount: number }) {
   const reduced = useReducedMotion();
-  const [pct2023, setPct2023] = useState(reduced ? 44 : 0);
-  const [pct2025, setPct2025] = useState(reduced ? 84 : 44);
+  const pct2023 = 44;
+  const pct2025 = 84;
   const sectionRef = useRef<HTMLElement>(null);
 
   // Subtle desktop cursor parallax restricted strictly to decorative illustration backdrop
@@ -19,29 +18,6 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
   const smoothY = useSpring(rawY, { stiffness: 120, damping: 20 });
   const parallaxX = useTransform(smoothX, [-1, 1], [-7, 7]);
   const parallaxY = useTransform(smoothY, [-1, 1], [-5, 5]);
-
-  useEffect(() => {
-    if (reduced) {
-      setPct2023(44);
-      setPct2025(84);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      const duration = 680;
-      const start = performance.now();
-      let raf = 0;
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        setPct2023(Math.round(44 * eased));
-        setPct2025(Math.round(44 + 40 * eased));
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      return () => cancelAnimationFrame(raf);
-    }, 320);
-    return () => window.clearTimeout(timer);
-  }, [reduced]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (reduced || !sectionRef.current) return;
@@ -70,79 +46,44 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
         {/* Left (5 cols): Oversized Mixed-Weight Display Typography & Narrative Hook */}
         <div className="lg:col-span-5 relative z-10 pr-1">
-          <motion.p
-            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.4, ease: EDITORIAL_EASE }}
+          <p
+            style={{ viewTransitionName: 'cs-paradox-badge' }}
             className="text-xs font-bold tracking-[0.06em] uppercase text-[#173F35] mb-3"
           >
             Independent Growth Case Study
-          </motion.p>
+          </p>
 
-          <h1 className="hero-display font-extrabold text-[#20231F]">
-            <span className="block overflow-y-clip">
-              <motion.span
-                className="block"
-                initial={reduced ? { y: 0 } : { y: '105%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: reduced ? 0 : 0.55, delay: 0.12, ease: EDITORIAL_EASE }}
-              >
-                The AI{' '}
-              </motion.span>
-            </span>
-            <span className="block overflow-y-clip">
-              <motion.span
-                className="block pr-2"
-                initial={reduced ? { y: 0 } : { y: '105%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: reduced ? 0 : 0.55, delay: 0.2, ease: EDITORIAL_EASE }}
-              >
-                Subscription{' '}
-              </motion.span>
-            </span>
+          <h1
+            style={{ viewTransitionName: 'cs-paradox-title' }}
+            className="hero-display font-extrabold text-[#20231F]"
+          >
+            <span className="block">The AI{' '}</span>
+            <span className="block pr-2">Subscription{' '}</span>
             <span className="block relative pb-2">
-              <motion.span
-                className="relative inline-block font-editorial italic font-normal text-[#173F35] pr-2"
-                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduced ? 0 : 0.6, delay: 0.28, ease: EDITORIAL_EASE }}
-              >
+              <span className="relative inline-block font-editorial italic font-normal text-[#173F35] pr-2">
                 Paradox.
                 <DrawnUnderline
                   color="#F5D66D"
-                  delay={0.55}
+                  delay={0.18}
                   className="absolute left-0 right-1 -bottom-1 w-[96%] h-3.5 -z-10"
                 />
-              </motion.span>
+              </span>
             </span>
           </h1>
 
-          <motion.p
-            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.45, delay: 0.38, ease: EDITORIAL_EASE }}
-            className="mt-4 text-lg sm:text-[22px] font-semibold text-[#20231F] leading-snug"
-          >
+          <p className="mt-4 text-lg sm:text-[22px] font-semibold text-[#20231F] leading-snug">
             Students are using AI.{' '}
             <span className="inline-block font-editorial italic font-normal text-[1.12em] bg-[#D7ED91] px-2 py-0.5 rounded-[5px] mt-1 sm:mt-0">
               But what would make them pay?
             </span>
-          </motion.p>
+          </p>
 
-          <motion.p
-            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.45, delay: 0.46, ease: EDITORIAL_EASE }}
-            className="mt-3 text-[15.5px] leading-[1.6] text-[#565A52] max-w-[44ch]"
-          >
+          <p className="mt-3 text-[15.5px] leading-[1.6] text-[#565A52] max-w-[44ch]">
             An investigation into Indian college AI adoption, pricing barriers, and product experiments designed to earn paid conversion.
-          </motion.p>
+          </p>
 
           {/* Compact Metadata Strip */}
-          <motion.div
-            initial={reduced ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduced ? 0 : 0.4, delay: 0.55 }}
+          <div
             className="mt-5 py-2.5 border-y border-[#DAD4C4] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-[#565A52]"
           >
             <span>
@@ -155,7 +96,7 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
             </span>
             <span className="hidden sm:inline" aria-hidden="true">·</span>
             <span>{PROJECT_META.readingTime}</span>
-          </motion.div>
+          </div>
 
           {/* Immediate Clear CTAs */}
           <div className="mt-5 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 no-print">
@@ -196,11 +137,8 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
       </div>
 
       {/* 30-Second Executive Brief aligned cleanly across 1 / 2 / 4 columns */}
-      <motion.div
+      <div
         aria-label="30-second executive summary"
-        initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduced ? 0 : 0.45, delay: 0.55, ease: EDITORIAL_EASE }}
         className="mt-5 pt-3.5 pb-3.5 border-y border-[#20231F]/14 bg-[#EAE5D7]/45 px-4 sm:px-6 rounded-[10px]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -237,7 +175,7 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
             </dd>
           </div>
         </dl>
-      </motion.div>
+      </div>
     </section>
   );
 }

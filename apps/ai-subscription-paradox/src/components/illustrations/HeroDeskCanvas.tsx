@@ -1,4 +1,4 @@
-import { motion, type MotionValue, useReducedMotion } from 'motion/react';
+import { m, type MotionValue, useReducedMotion } from 'motion/react';
 import { CitationPopover } from '../CitationPopover';
 import { DrawnArrow, StorySticker } from './StickerSystem';
 
@@ -23,7 +23,7 @@ export function HeroDeskCanvas({
   const y2 = 198 - (pct2025 / 100) * 86;
 
   return (
-    <div className="relative w-full max-w-[740px] lg:ml-auto select-none">
+    <div className="relative w-full max-w-[740px] aspect-[660/500] lg:ml-auto select-none">
       {/* Main Open-Canvas Layered Studio Illustration */}
       <svg
         viewBox="0 0 660 500"
@@ -43,7 +43,7 @@ export function HeroDeskCanvas({
         </defs>
 
         {/* LAYER 1: Architectural Organic Studio Backdrop Shapes (0-300ms + subtle parallax) */}
-        <motion.g
+        <m.g
           style={reduced ? undefined : { x: parallaxX, y: parallaxY }}
           initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -66,10 +66,10 @@ export function HeroDeskCanvas({
             strokeDasharray="3 4"
             strokeWidth="1"
           />
-        </motion.g>
+        </m.g>
 
         {/* LAYER 2: Integrated Data Annotation Board — Rising 44% -> 84% Trajectory (500-1100ms) */}
-        <motion.g
+        <m.g
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.55, delay: 0.35, ease: EASE }}
@@ -121,7 +121,7 @@ export function HeroDeskCanvas({
           <path d={`M ${x1} ${y1} L ${x2} ${y2} L ${x2} 198 L ${x1} 198 Z`} fill="url(#heroSlopeArea)" />
 
           {/* Drawn adoption trajectory */}
-          <motion.line
+          <m.line
             x1={x1}
             y1={y1}
             x2={x2}
@@ -174,10 +174,10 @@ export function HeroDeskCanvas({
           >
             2025
           </text>
-        </motion.g>
+        </m.g>
 
         {/* LAYER 3: Student at Study Desk, Lamp Cone, Props & Receipt (300-850ms) */}
-        <motion.g
+        <m.g
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.65, delay: 0.25, ease: EASE }}
@@ -269,7 +269,7 @@ export function HeroDeskCanvas({
           />
           {/* Hand holding glowing yellow Rupee coin */}
           <path d="M 456 306 C 446 294, 444 278, 456 274 C 464 271, 470 282, 466 294" fill="#F5F2E9" stroke="#20231F" strokeWidth="1.8" strokeLinejoin="round" />
-          <motion.g
+          <m.g
             animate={reduced ? undefined : { y: [0, -3, 0] }}
             transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
           >
@@ -283,7 +283,7 @@ export function HeroDeskCanvas({
             >
               ₹?
             </text>
-          </motion.g>
+          </m.g>
 
           {/* Right Arm resting naturally beside keyboard */}
           <path
@@ -333,7 +333,7 @@ export function HeroDeskCanvas({
             <rect x="0" y="0" width="26" height="25" rx="4" fill="#F1A58C" stroke="#20231F" strokeWidth="1.8" />
             <path d="M 26 6 C 34 6, 34 18, 26 18" stroke="#20231F" strokeWidth="1.8" strokeLinecap="round" />
             {!reduced && (
-              <motion.path
+              <m.path
                 d="M 8 -5 C 4 -12, 13 -16, 9 -24 M 18 -4 C 14 -11, 22 -16, 18 -23"
                 stroke="#565A52"
                 strokeOpacity="0.6"
@@ -365,17 +365,17 @@ export function HeroDeskCanvas({
               AUTO-RENEW?
             </text>
           </g>
-        </motion.g>
+        </m.g>
       </svg>
 
       {/* LAYER 4: Editorial Floating Annotations & Unresolved Conversion Callout (800-1300ms) */}
-      <motion.div
+      <m.div
         style={reduced ? undefined : { x: parallaxX, y: parallaxY }}
         className="hidden sm:flex items-center gap-1.5 absolute top-2 left-2 sm:left-6 pointer-events-auto"
       >
         <StorySticker text="Usage ≠ Revenue" tone="yellow" rotate={-3} delay={0.65} />
         <DrawnArrow variant="curve-down" color="#173F35" delay={0.8} className="w-7 h-7" />
-      </motion.div>
+      </m.div>
 
       <div className="hidden sm:block absolute bottom-20 left-1 pointer-events-auto">
         <StorySticker text="Free vs. Premium" tone="lavender" rotate={-2} delay={0.85} />
@@ -390,7 +390,7 @@ export function HeroDeskCanvas({
           <CitationPopover id="R1" />
         </div>
 
-        <motion.div
+        <m.div
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.45, delay: 0.95, ease: EASE }}
@@ -401,7 +401,7 @@ export function HeroDeskCanvas({
           <span className="text-xs font-bold text-[#7A2B16]">
             Paid rate: Unknown — under investigation
           </span>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

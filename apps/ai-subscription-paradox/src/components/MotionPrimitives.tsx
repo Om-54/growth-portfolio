@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -16,7 +16,7 @@ export function SectionReveal({
 }) {
   const reduced = useReducedMotion();
   return (
-    <motion.div
+    <m.div
       initial={reduced ? { opacity: 1 } : { opacity: 0.94 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 'some' }}
@@ -24,7 +24,7 @@ export function SectionReveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -113,7 +113,7 @@ export function EditorialDrawer({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-50 flex justify-end bg-[#141619]/45 no-print"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -124,7 +124,7 @@ export function EditorialDrawer({
           aria-modal="true"
           aria-label={title}
         >
-          <motion.div
+          <m.div
             initial={reduced ? { opacity: 1 } : { x: '100%' }}
             animate={{ x: 0 }}
             exit={reduced ? { opacity: 0 } : { x: '100%' }}
@@ -151,8 +151,8 @@ export function EditorialDrawer({
               </button>
             </div>
             <div className="flex-1 overflow-y-auto table-scroll px-6 py-5">{children}</div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

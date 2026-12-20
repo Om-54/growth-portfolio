@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowLeft, Download, Menu, X } from 'lucide-react';
 import { PROJECT_META, SECTIONS } from '../data/meta';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -127,7 +127,7 @@ export function Header({
                 <span className="font-data text-[10px] text-[#173F35]/70 mr-1">{sec.number}</span>
                 <span>{sec.navLabel}</span>
                 {isActive && (
-                  <motion.span
+                  <m.span
                     layoutId="header-active-marker"
                     transition={{ duration: reduced ? 0 : 0.18, ease: EDITORIAL_EASE }}
                     className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#173F35] rounded-t-full"
@@ -191,7 +191,7 @@ export function Header({
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav
+          <m.nav
             initial={reduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
@@ -241,7 +241,7 @@ export function Header({
                 </a>
               </div>
             </div>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

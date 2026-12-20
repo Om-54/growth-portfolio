@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { Download, FileDown, FileText, Printer, X } from 'lucide-react';
 import { PROJECT_META } from '../data/meta';
 import { buildExecutiveSummaryMarkdown, downloadTextFile } from '../utils/exportSummary';
@@ -52,7 +52,7 @@ export function SummaryModal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#141619]/45 p-4 no-print"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -63,7 +63,7 @@ export function SummaryModal({
           aria-labelledby="summary-modal-title"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
@@ -164,8 +164,8 @@ export function SummaryModal({
                 Print Full View
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

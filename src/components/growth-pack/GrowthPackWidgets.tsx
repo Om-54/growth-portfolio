@@ -267,10 +267,10 @@ export function ReadingProgressBar({
 
 const LICENSE_ROWS = [
   {
-    name: 'Growth Lab Animation Pack (28 Original SVGs)',
+    name: 'Growth Lab Animation Pack (34 Original SVGs)',
     license: 'MIT License',
     notes:
-      'Original handcrafted characters (Pip ×6), micro-animations (×9), icons (×6), editorial illustrations (×3), and stickers (×4) © 2026 Omprakash Rahangdale.',
+      'Original handcrafted characters (Pip ×9), micro-animations (×12), icons (×6), editorial illustrations (×3), and stickers (×4) © 2026 Omprakash Rahangdale.',
   },
   {
     name: 'Case Study 01 Studio Illustrations',
@@ -452,7 +452,7 @@ export function AssetPackBanner({ className = '' }: { className?: string }) {
                 Growth Lab Animation Pack
               </h3>
               <span className="font-data text-[10.5px] font-bold px-2 py-0.5 rounded-[5px] bg-[#D7ED91] text-[#173F35] border border-[#173F35]/20">
-                MIT · 28 Original SVGs · ~20 KiB
+                MIT · 34 Original SVGs · ~25 KiB
               </span>
             </div>
             <p className="text-[12.5px] text-[#565A52] leading-snug">

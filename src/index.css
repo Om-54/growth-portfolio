@@ -197,6 +197,12 @@ input[type="range"].dark-range::-webkit-slider-thumb:hover {
   background: #f5d66e;
 }
 
+input[type="range"].dark-range::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+  background: #f5d66e;
+  box-shadow: 0 0 0 4px rgba(215, 237, 145, 0.28);
+}
+
 input[type="range"].dark-range::-moz-range-thumb {
   width: 20px;
   height: 20px;
@@ -236,8 +242,27 @@ input[type="range"].dark-range::-moz-range-thumb {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-recruiter-mode="true"] ::view-transition-old(root),
-html[data-recruiter-mode="true"] ::view-transition-new(root) {
+::view-transition-group(cs-linkedin-title),
+::view-transition-group(cs-linkedin-badge),
+::view-transition-group(cs-linkedin-visual),
+::view-transition-group(cs-paradox-title),
+::view-transition-group(cs-paradox-badge) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(cs-linkedin-title),
+::view-transition-new(cs-linkedin-title),
+::view-transition-old(cs-paradox-title),
+::view-transition-new(cs-paradox-title) {
+  height: 100%;
+  width: auto;
+}
+
+html[data-recruiter-mode="true"] ::view-transition-group(*),
+html[data-recruiter-mode="true"] ::view-transition-image-pair(*),
+html[data-recruiter-mode="true"] ::view-transition-old(*),
+html[data-recruiter-mode="true"] ::view-transition-new(*) {
   animation-duration: 0.01ms !important;
 }
 
@@ -380,9 +405,127 @@ html[data-recruiter-mode="true"] .ambient-anim * {
   animation: gl-dot-drift 5.2s ease-in-out infinite;
 }
 
+/* Signature Edition kinetic movement keyframes (GPU compositor only) */
+@keyframes gl-arc-pulse {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gl-station-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.05); opacity: 0; }
+}
+
+@keyframes gl-bead-travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes gl-edge-signal-smooth {
+  0% { transform: translate3d(0, 0, 0) scale(0.72); opacity: 0; }
+  16% { opacity: 1; transform: translate3d(calc(var(--dx, 0px) * 0.16), calc(var(--dy, 0px) * 0.16), 0) scale(1); }
+  84% { opacity: 1; transform: translate3d(calc(var(--dx, 0px) * 0.84), calc(var(--dy, 0px) * 0.84), 0) scale(1); }
+  100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0.72); opacity: 0; }
+}
+
+@keyframes gl-funnel-dot {
+  0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  14%, 78% { opacity: 0.95; }
+  100% { transform: translate3d(var(--fx, 360px), var(--fy, 0px), 0) scale(0.65); opacity: 0; }
+}
+
+@keyframes gl-pip-nod {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2px, 0); }
+}
+
+@keyframes gl-pip-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+@keyframes gl-pip-antenna {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes gl-pip-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes gl-pip-loupe {
+  0%, 100% { transform: translate3d(-2.5px, 0, 0); }
+  50% { transform: translate3d(2.5px, -1px, 0); }
+}
+
+@keyframes gl-pip-point {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(3px, 0, 0); }
+}
+
+@keyframes gl-pip-bubble {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate3d(0, -10px, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes gl-pip-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes gl-pip-spark {
+  0%, 100% { transform: scale(0.95); opacity: 0.88; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.gl-arc-pulse {
+  stroke-dasharray: 12 108;
+  animation: gl-arc-pulse 2.6s linear infinite;
+}
+
+.gl-station-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-station-ping 2.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+.gl-bead-travel {
+  animation: gl-bead-travel 2.8s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+.gl-edge-signal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-edge-signal-smooth 2.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+.gl-funnel-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-funnel-dot 3.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+.gl-pip-nod { animation: gl-pip-nod 3.6s ease-in-out infinite; }
+.gl-pip-blink { transform-box: fill-box; transform-origin: center; animation: gl-pip-blink 4.5s infinite; }
+.gl-pip-antenna { transform-box: fill-box; transform-origin: center; animation: gl-pip-antenna 3.2s ease-in-out infinite; }
+.gl-pip-wave { transform-box: fill-box; transform-origin: 84px 72px; animation: gl-pip-wave 2.2s ease-in-out infinite; }
+.gl-pip-loupe { animation: gl-pip-loupe 2.8s ease-in-out infinite; }
+.gl-pip-point { animation: gl-pip-point 1.8s ease-in-out infinite; }
+.gl-pip-bubble-1 { transform-box: fill-box; transform-origin: center; animation: gl-pip-bubble 2.1s ease-out infinite; }
+.gl-pip-bubble-2 { transform-box: fill-box; transform-origin: center; animation: gl-pip-bubble 2.1s ease-out 0.9s infinite; }
+.gl-pip-dot-1 { animation: gl-pip-dot 1.8s ease-in-out 0s infinite; }
+.gl-pip-dot-2 { animation: gl-pip-dot 1.8s ease-in-out 0.35s infinite; }
+.gl-pip-dot-3 { animation: gl-pip-dot 1.8s ease-in-out 0.7s infinite; }
+.gl-pip-spark { transform-box: fill-box; transform-origin: center; animation: gl-pip-spark 2s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
   }
 

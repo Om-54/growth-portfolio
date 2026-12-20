@@ -234,3 +234,35 @@ input[type="range"].dark-range::-moz-range-thumb {
     print-color-adjust: exact;
   }
 }
+
+/* MPA View Transitions (Home <-> AI Subscription Paradox) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(cs-paradox-title),
+::view-transition-group(cs-paradox-badge) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(cs-paradox-title),
+::view-transition-new(cs-paradox-title) {
+  height: 100%;
+  width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}

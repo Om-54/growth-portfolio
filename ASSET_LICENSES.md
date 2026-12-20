@@ -14,10 +14,10 @@ Versions below are verified directly against `package.json` and installed `node_
 
 | Asset / Package | Role / Location | Declared / Installed Version | License | Attribution Required? | Redistributable in Animation Pack ZIP? | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Original Growth Lab Vector Art, "Pip" Character (6 poses), 18-Element Custom Animation Pack, Bento Micro-SVGs, Stickers & CSS Keyframes** | Handcrafted inline SVGs & CSS across root portfolio and `growth-lab-animation-pack.zip` (spec in `MOTION_DESIGN.md`) | `1.0.0` (Original) | **MIT License** | Retain `LICENSE-MIT.txt` copyright notice on redistribution | **YES (100% original & owned)** | Copyright © 2026 Omprakash Rahangdale / The Growth Lab. Authored in uniform `1.8px #20231F` ink. |
+| **Original Growth Lab Vector Art, "Pip" Character (9 poses), 34-SVG Custom Animation Pack, Flow Diagrams, Stickers & CSS Keyframes** | Handcrafted SVGs & CSS across root portfolio, `PipCharacter.tsx`, and `public/assets/growth-lab-animation-pack.zip` | `2.0.0` (Signature Edition) | **MIT License** | Retain `LICENSE.md` copyright notice on redistribution | **YES (100% original & owned)** | Copyright © 2026 Omprakash Rahangdale / The Growth Lab. Authored in uniform `1.75–2px #20231F` ink. |
 | **Case Study 01 Bespoke Illustrations** (`EditorialCharacters.tsx`, `HeroDeskCanvas.tsx`, `StickerSystem.tsx`, `favicon.svg`, `og-preview.svg`) | Handcrafted React/SVG studio illustrations for *The AI Subscription Paradox* & portfolio meta assets | Original | **MIT License** | Retain copyright notice if reused standalone | **Optional** (exclude personal brand OG cards; keep reusable vector marks only) | Uniform `1.8px #20231F` stroke system. |
 | **`lucide-react`** | Standard UI icons (arrows, mail, menu, chevrons, lock/checkmarks) across root & Case Study 01 | `^0.511.0` / installed `0.511.0` | **ISC License** *(contains Feather Icons heritage under MIT)* | No visible badge required; keep license file in source/dependency notices | **NO** (application UI dependency only) | Do not copy Lucide SVGs into `growth-lab-animation-pack.zip` to avoid mixing license types. |
-| **`motion`** *(successor to `framer-motion`)* | Declarative React animations (`LazyMotion`, `AnimatePresence`, `layoutId`) | Root: `^12.16.0` / `12.43.0` · Case Study 01: `^15.0.3` / `15.0.3` | **MIT License** | No visible badge required; retain standard dependency license | **NO** (npm runtime package) | Loaded strictly with `domAnimation` tree-shaking on root portfolio. |
+| **`motion`** *(successor to `framer-motion`)* | Declarative React animations (`LazyMotion`, `AnimatePresence`, `layoutId`) | Root: `^12.16.0` / `12.43.0` · Case Study 01: `^15.0.3` / `15.0.3` | **MIT License** | No visible badge required; retain standard dependency license | **NO** (npm runtime package) | Loaded with `LazyMotion` + async `domMax` (`src/utils/motionFeatures.ts`) to support `layoutId` spring transitions. |
 | **`react` & `react-dom`** | UI rendering framework (root & Case Study 01) | `^19.1.0` / installed `19.3.1` | **MIT License** | No visible badge required | **NO** (npm runtime package) | Standard web framework dependency. |
 | **`tailwindcss` & `@tailwindcss/vite`** | Utility-first CSS styling & Vite plugin | `^4.1.7` / installed `4.3.5` | **MIT License** | No visible badge required | **NO** (build tooling) | Generates static CSS bundle. |
 | **`vite`** | Build tool & dev server | `^6.3.5` / installed `6.4.6` | **MIT License** | No visible badge required | **NO** (build tooling) | Static site bundler. |
@@ -59,24 +59,23 @@ The following popular free illustration libraries were evaluated during creative
 
 ---
 
-## 4. Downloadable Animation Pack ZIP — Inclusion & Exclusion Checklist
+## 4. Downloadable Animation Pack ZIP — Shipped Contents (`public/assets/growth-lab-animation-pack.zip`)
 
-Before publishing `public/downloads/growth-lab-animation-pack.zip`, verify:
+Verified archive (`v2.0 — Signature Edition`, **`24.5 KiB`**, **36 files**: `34` original MIT SVGs + `README.md` + `LICENSE.md`):
 
-**Allowlist (Include):**
-- [ ] `svg/pip-*.svg` (6 original poses)
-- [ ] `svg/toolkit-*.svg` (8 original Bento micro-diagrams)
-- [ ] `svg/stamp-epistemic-badge.svg`, `svg/mark-funnel-flow.svg`, `svg/mark-network-triangle.svg`, `svg/sticker-aha-callout.svg` (4 original marks/stickers)
-- [ ] `css/growth-lab-keyframes.css` (original CSS keyframes with `@media (prefers-reduced-motion: reduce)`)
-- [ ] `tokens.json` (original color & easing tokens)
-- [ ] `LICENSE-MIT.txt` (exact text in §5 below)
-- [ ] `README.md` (usage guide + font CDN links, no font binaries)
+**Included (Allowlist):**
+- [x] `characters/pip-*.svg` (**9** poses: `welcome`, `observing`, `thinking`, `researching`, `pointing`, `experimenting`, `aha`, `celebrating`, `signoff`)
+- [x] `animations/*.svg` (**12** SVGs: growth arrow, bar chart, line graph, rocket, retention loop, conversion funnel, orbiting data points, checkmark, data particles, `drafting-rail-pulse`, `funnel-cascade-flow`, `network-signal-edge`)
+- [x] `icons/*.svg` (**6** SVGs: experiment flask, analytics magnifier, floating lightbulb, user acquisition, target, cursor indicator)
+- [x] `illustrations/*.svg` (**3** SVGs: research desk scene, network effect map, A/B experiment bench)
+- [x] `stickers/*.svg` (**4** SVGs: floating sticky note, idea bubble, hypothesis stamp, margin check badge)
+- [x] `LICENSE.md` (MIT License) & `README.md` (usage & accessibility guide)
 
-**Denylist (Must NOT Appear in ZIP):**
-- [ ] Any `lucide-react` SVG icons
-- [ ] Any Google Fonts `.woff2` / `.ttf` files (unless separately shipped with full `OFL.txt` texts)
-- [ ] Any personal photos, resume PDF, certificate scans, or third-party logos (`Lemon Ideas`, `HubSpot`, `Udemy`)
-- [ ] Any unDraw, Storyset, Open Doodles, Open Peeps, or LottieFiles assets
+**Strictly Excluded (Denylist — Verified Zero Hits):**
+- [x] Any `lucide-react` SVG icons
+- [x] Any Google Fonts `.woff2` / `.ttf` files
+- [x] Any personal photos, resume PDF, certificate scans, or third-party logos (`Lemon Ideas`, `HubSpot`, `Udemy`)
+- [x] Any unDraw, Storyset, Open Doodles, Open Peeps, or LottieFiles assets
 
 ---
 
@@ -108,8 +107,8 @@ ASSET PACK.
 
 ---
 
-## Shipped Archive Verification (Pass 3 Final)
+## Shipped Archive Verification (v2.0 — Signature Edition)
 
-- **Downloadable Archive Path:** `public/assets/growth-lab-animation-pack.zip` (`20,188 bytes`, `Content-Type: application/zip`).
-- **Contents:** `30` files total — `README.md`, `LICENSE.md` (MIT), and `28` original CSS-animated SVGs across `animations/` (9), `stickers/` (4), `icons/` (6), `illustrations/` (3), and `characters/` (6 Pip poses). Zero external URLs, zero `<script>` tags, zero restricted third-party assets.
+- **Downloadable Archive Path:** `public/assets/growth-lab-animation-pack.zip` (`25,120 bytes` / `24.5 KiB`, `Content-Type: application/zip`).
+- **Contents:** `36` files total — `README.md`, `LICENSE.md` (MIT), and `34` original CSS-animated SVGs across `animations/` (12), `stickers/` (4), `icons/` (6), `illustrations/` (3), and `characters/` (9 Pip poses: `welcome`, `observing`, `thinking`, `researching`, `pointing`, `experimenting`, `aha`, `celebrating`, `signoff`). Zero external URLs, zero `<script>` tags, zero restricted third-party assets.
 - **Note on Source Images:** Unoptimized original photos/logo (`omprakash-logo-avatar.jpg`, `omprakash-portrait.jpg`, `lemon-ideas-logo.png`) are stored under `scripts/source-images/` (outside `dist/`), while the live site serves optimized WebP assets (`omprakash-avatar-sm.webp`, `omprakash-portrait.webp`, `lemon-ideas-logo-sm.webp`, and `certificates/thumb-*.webp`). Full-resolution certificate scans remain in `public/assets/certificates/` for the inspection lightbox.

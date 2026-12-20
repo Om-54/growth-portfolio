@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ExternalLink, X } from 'lucide-react';
 import { REFERENCE_MAP } from '../data/references';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -55,7 +55,7 @@ export function CitationPopover({ id }: { id: string }) {
 
       <AnimatePresence>
         {open && (
-          <motion.span
+          <m.span
             role="dialog"
             aria-label={`Source ${id}`}
             initial={reduced ? { opacity: 1 } : { opacity: 0, y: 6, scale: 0.98 }}
@@ -111,7 +111,7 @@ export function CitationPopover({ id }: { id: string }) {
                 Research notes ↓
               </a>
             </span>
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
     </span>

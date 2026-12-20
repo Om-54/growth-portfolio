@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -329,7 +329,7 @@ export function JourneyPathSVG() {
           aria-label="Student AI journey from Discovery through Usage, Habit, and Value, pausing at an open question mark paywall barrier before Payment."
         >
           {/* Solid learned progression stopping cleanly at Value node */}
-          <motion.path
+          <m.path
             d="M 64 76 C 144 48, 178 102, 256 76 C 334 50, 370 100, 448 76 C 526 52, 566 100, 640 76"
             stroke="#173F35"
             strokeWidth="3"
@@ -341,7 +341,7 @@ export function JourneyPathSVG() {
           />
 
           {/* Dotted gap segments strictly BEFORE and AFTER the ? Research Gap box */}
-          <motion.line
+          <m.line
             x1="668"
             y1="76"
             x2="740"
@@ -355,7 +355,7 @@ export function JourneyPathSVG() {
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: reduced ? 0 : 0.4, delay: 0.35, ease: EASE }}
           />
-          <motion.line
+          <m.line
             x1="808"
             y1="76"
             x2="870"
@@ -396,7 +396,7 @@ export function JourneyPathSVG() {
           ))}
 
           {/* The Open Question Paywall Barrier */}
-          <motion.g
+          <m.g
             initial={reduced ? { scale: 1, opacity: 1 } : { scale: 0.88, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.12 }}
@@ -431,7 +431,7 @@ export function JourneyPathSVG() {
             >
               Why hesitation?
             </text>
-          </motion.g>
+          </m.g>
 
           {/* Unvalidated Payment Destination */}
           <circle cx="898" cy="76" r="24" fill="#F5F2E9" stroke="#20231F" strokeWidth="2" strokeDasharray="4 3" />

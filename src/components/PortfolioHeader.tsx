@@ -63,8 +63,8 @@ export function PortfolioHeader({ currentRoute }: { currentRoute: PortfolioRoute
               className="inline-block w-2 h-2 rounded-full bg-[#D7ED91] shrink-0"
               aria-hidden="true"
             />
-            <span className="sm:hidden leading-snug">
-              Open to Growth Roles · Remote / Hybrid · IST
+            <span className="sm:hidden leading-snug whitespace-nowrap">
+              Open to Growth · Remote / Hybrid
             </span>
             <span className="hidden sm:inline truncate">{CANDIDATE_PROFILE.availability}</span>
           </div>

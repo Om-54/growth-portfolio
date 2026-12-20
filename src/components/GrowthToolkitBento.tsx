@@ -8,17 +8,18 @@ import { EDITORIAL_EASE, LabSectionHeader, SectionReveal } from './MotionPrimiti
 import { assetUrl, navigateToRoute } from '../utils/routes';
 
 function MiniAbSwitcher() {
+  const reduced = useReducedMotion();
   const [variant, setVariant] = useState<'A' | 'B'>('A');
   return (
-    <div className="mb-3 rounded-[9px] bg-[#F5F2E9] border border-[#DAD4C4] p-2.5">
-      <div className="flex items-center justify-between gap-2 mb-2">
+    <div className="mb-3 py-2.5 border-y border-[#DAD4C4]">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
         <span className="font-data text-[10px] font-bold uppercase tracking-[0.04em] text-[#565A52]">
-          Interactive A/B Split Preview
+          Interactive A/B Split
         </span>
         <div
           role="group"
           aria-label="Preview mini experiment variant"
-          className="inline-flex rounded-[6px] border border-[#20231F]/25 bg-[#EBE6D7] p-0.5 gap-0.5"
+          className="inline-flex rounded-[6px] border border-[#20231F]/20 bg-[#EBE6D7] p-0.5 gap-0.5"
         >
           {(['A', 'B'] as const).map((key) => {
             const active = variant === key;
@@ -28,15 +29,19 @@ function MiniAbSwitcher() {
                 type="button"
                 onClick={() => setVariant(key)}
                 aria-pressed={active}
-                className={`min-w-[28px] h-[24px] px-2 rounded-[4px] font-data text-[10.5px] font-bold cursor-pointer transition-colors ${
-                  active
-                    ? key === 'A'
-                      ? 'bg-[#20231F] text-[#F5F2E9]'
-                      : 'bg-[#1D56B8] text-[#F5F2E9]'
-                    : 'text-[#565A52] hover:text-[#20231F]'
+                className={`relative min-w-[28px] h-[24px] px-2 rounded-[4px] font-data text-[10.5px] font-bold cursor-pointer transition-colors ${
+                  active ? 'text-[#F5F2E9]' : 'text-[#565A52] hover:text-[#20231F]'
                 }`}
               >
-                {key}
+                {active && (
+                  <m.span
+                    layoutId="bento-ab-thumb"
+                    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+                    aria-hidden="true"
+                    className={`absolute inset-0 rounded-[4px] ${key === 'A' ? 'bg-[#20231F]' : 'bg-[#1D56B8]'}`}
+                  />
+                )}
+                <span className="relative z-10">{key}</span>
               </button>
             );
           })}
@@ -67,7 +72,7 @@ function ToolkitMicroWidget({ cardId }: { cardId: string }) {
   return (
     <div
       aria-hidden="true"
-      className="mb-3 h-[54px] rounded-[9px] bg-[#F5F2E9] border border-[#DAD4C4] px-3 flex items-center justify-between overflow-hidden"
+      className="mb-3 h-[50px] border-y border-[#DAD4C4]/75 py-1 flex items-center justify-between overflow-hidden"
     >
       {cardId === 'growth-strategy' && (
         <>
@@ -207,10 +212,7 @@ function ToolkitMicroWidget({ cardId }: { cardId: string }) {
 export function GrowthToolkitBento() {
   const reduced = useReducedMotion();
   const { ref: sectionRef, inView } = useOffscreenPause<HTMLElement>();
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    'growth-strategy': true,
-    'content-strategy': true,
-  });
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleCard = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -267,34 +269,41 @@ export function GrowthToolkitBento() {
             intro="Skills mapped directly to real artifacts and tools I have used—with zero arbitrary percentage bars."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start">
             {TOOLKIT_BENTO.map((card) => {
               const isOpen = Boolean(expandedIds[card.id]);
+              const isFeatured = card.id === 'growth-strategy' || card.id === 'content-strategy';
               return (
                 <article
                   key={card.id}
                   onMouseMove={handleCardMove}
                   className={`editorial-card bento-spotlight ${card.spanClass} ${
                     card.accentTint ?? 'bg-[#FAF8F2]'
+                  } ${
+                    isFeatured
+                      ? 'border-t-2 border-t-[#173F35]'
+                      : card.id === 'experiment-design'
+                      ? 'border-t-2 border-t-[#1D56B8]'
+                      : ''
                   } p-5 flex flex-col justify-between`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-data text-[11px] font-bold px-2 py-0.5 rounded-[5px] bg-[#EBE6D7] border border-[#DAD4C4] text-[#173F35]">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="font-data text-[11px] font-bold text-[#173F35]">
                         {card.number}
                       </span>
-                      <span className="font-data text-[11px] text-[#565A52]">
+                      <span className="font-data text-[10.5px] text-[#565A52]">
                         {card.artifactLinks.length} artifact{card.artifactLinks.length > 1 ? 's' : ''}
                       </span>
                     </div>
 
                     <ToolkitMicroWidget cardId={card.id} />
 
-                    <h3 className="text-[18px] font-extrabold text-[#20231F] leading-snug mb-3">
+                    <h3 className="text-[18px] font-extrabold text-[#20231F] leading-snug mb-2.5">
                       {card.title}
                     </h3>
 
-                    <ul className="space-y-1.5 text-[13.5px] text-[#565A52] mb-4">
+                    <ul className="space-y-1.5 text-[13.5px] text-[#565A52] mb-3.5">
                       {card.methods.map((method) => (
                         <li key={method} className="flex items-start gap-2">
                           <span
@@ -306,16 +315,9 @@ export function GrowthToolkitBento() {
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-1.5 mb-3">
-                      {card.tools.map((tool) => (
-                        <span
-                          key={tool}
-                          className="px-2 py-0.5 rounded-[5px] bg-[#F5F2E9] border border-[#DAD4C4] font-data text-[11px] text-[#20231F]"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="font-data text-[11px] text-[#565A52] mb-3">
+                      {card.tools.join(' · ')}
+                    </p>
                   </div>
 
                   <div className="pt-2 border-t border-[#DAD4C4]">

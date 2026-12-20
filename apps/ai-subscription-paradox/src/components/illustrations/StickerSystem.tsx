@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -31,7 +31,7 @@ export function StorySticker({
   const reduced = useReducedMotion();
 
   return (
-    <motion.span
+    <m.span
       initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.88, rotate: rotate - 3 }}
       whileInView={{ opacity: 1, scale: 1, rotate }}
       viewport={{ once: true, amount: 'some' }}
@@ -40,7 +40,7 @@ export function StorySticker({
       className={`inline-flex items-center px-3 py-1 rounded-[7px] border-[1.5px] text-xs font-bold leading-none shadow-[2px_3px_0_rgba(32,35,31,0.18)] select-none ${TONE_MAP[tone]} ${className}`}
     >
       <span className="font-editorial italic text-[15px] font-normal tracking-tight">{text}</span>
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -68,7 +68,7 @@ export function DrawnArrow({
 
   return (
     <svg viewBox="0 0 38 35" className={className} fill="none" aria-hidden="true">
-      <motion.path
+      <m.path
         d={d}
         stroke={color}
         strokeWidth="1.9"
@@ -98,7 +98,7 @@ export function DrawnUnderline({
   const reduced = useReducedMotion();
   return (
     <svg viewBox="0 0 260 16" preserveAspectRatio="none" className={className} fill="none" aria-hidden="true">
-      <motion.path
+      <m.path
         d="M3 10.5 C 68 4, 176 3.5, 256 9.5"
         stroke={color}
         strokeWidth="5.5"
@@ -107,7 +107,7 @@ export function DrawnUnderline({
         animate={{ pathLength: 1 }}
         transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : delay, ease: EASE }}
       />
-      <motion.path
+      <m.path
         d="M14 13.5 C 88 11, 188 11, 246 13"
         stroke="#20231F"
         strokeOpacity="0.35"

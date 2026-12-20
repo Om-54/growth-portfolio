@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowUpDown, Check, ChevronRight, Layers } from 'lucide-react';
 import { SectionHeader } from '../SectionHeader';
 import { EditorialDrawer, EDITORIAL_EASE, SectionReveal } from '../MotionPrimitives';
@@ -24,7 +24,7 @@ function ExamCalendarGraphic({ days }: { days: '7' | '14' | '30' }) {
         const row = Math.floor(idx / 3);
         const isOn = idx < filledBlocks;
         return (
-          <motion.rect
+          <m.rect
             key={idx}
             x={13 + col * 14}
             y={27 + row * 10}
@@ -172,7 +172,7 @@ function StudentFlexPrototype() {
                 }`}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="flex-tier-active"
                     transition={{ duration: reduced ? 0 : 0.22, ease: EDITORIAL_EASE }}
                     className="absolute inset-0 bg-[#173F35] rounded-[6px]"
@@ -201,7 +201,7 @@ function StudentFlexPrototype() {
               <span className="font-data font-semibold text-[#20231F]">{specs.quotaPct}%</span>
             </div>
             <div className="h-2.5 w-full bg-[#EAE5D7] rounded-full overflow-hidden">
-              <motion.div
+              <m.div
                 animate={{ width: `${specs.quotaPct}%` }}
                 transition={{ duration: reduced ? 0 : 0.3, ease: EDITORIAL_EASE }}
                 className="h-full bg-[#173F35] rounded-full"
@@ -270,7 +270,7 @@ function ValueReceiptPrototype() {
             }`}
           >
             {mode === 'treatment' && (
-              <motion.span
+              <m.span
                 layoutId="receipt-mode-active"
                 transition={{ duration: reduced ? 0 : 0.22, ease: EDITORIAL_EASE }}
                 className="absolute inset-0 bg-[#173F35] rounded-[6px]"
@@ -291,7 +291,7 @@ function ValueReceiptPrototype() {
             }`}
           >
             {mode === 'control' && (
-              <motion.span
+              <m.span
                 layoutId="receipt-mode-active"
                 transition={{ duration: reduced ? 0 : 0.22, ease: EDITORIAL_EASE }}
                 className="absolute inset-0 bg-[#20231F] rounded-[6px]"
@@ -303,7 +303,7 @@ function ValueReceiptPrototype() {
 
         <AnimatePresence mode="wait">
           {mode === 'treatment' ? (
-            <motion.div
+            <m.div
               key="receipt"
               initial={reduced ? { opacity: 1 } : { clipPath: 'inset(0 0 100% 0)', opacity: 0.4 }}
               animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
@@ -351,9 +351,9 @@ function ValueReceiptPrototype() {
                   {action === 'free' ? 'Continuing Free ✓' : 'Wait 4h for Free Reset'}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.div
+            <m.div
               key="control"
               initial={reduced ? { opacity: 1 } : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -370,7 +370,7 @@ function ValueReceiptPrototype() {
               <div className="text-xs font-semibold text-[#9E3E26] pt-1">
                 Control hypothesis: abstract capacity numbers fail to motivate upgrades.
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -461,7 +461,7 @@ export function GrowthExperimentsSection() {
                       }`}
                     >
                       {isSelected && (
-                        <motion.span
+                        <m.span
                           layoutId="experiment-selector-pill"
                           transition={{ duration: reduced ? 0 : 0.24, ease: EDITORIAL_EASE }}
                           className="absolute inset-0 bg-[#173F35] rounded-[9px]"
@@ -502,7 +502,7 @@ export function GrowthExperimentsSection() {
               </div>
 
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={activeExp.id}
                   initial={reduced ? { opacity: 1 } : { opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -530,7 +530,7 @@ export function GrowthExperimentsSection() {
                       <dd className="text-[#565A52] mt-0.5">{activeExp.risks[0]}</dd>
                     </div>
                   </dl>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
 
               <div className="space-y-2.5">
@@ -549,7 +549,7 @@ export function GrowthExperimentsSection() {
                     { v: activeExp.ice.ease, color: '#B5492B' },
                   ].map((bar, i) => (
                     <div key={i} className="bg-[#F5F2E9] border border-[#20231F]/10 rounded-full overflow-hidden">
-                      <motion.div
+                      <m.div
                         animate={{ width: `${bar.v * 10}%` }}
                         transition={{ duration: reduced ? 0 : 0.28, ease: EDITORIAL_EASE }}
                         style={{ backgroundColor: bar.color }}
@@ -593,7 +593,7 @@ export function GrowthExperimentsSection() {
                 <StorySticker text="Hypothesis to test." tone="lavender" rotate={1.5} delay={0.08} />
               </div>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={activeExp.id}
                   initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -603,7 +603,7 @@ export function GrowthExperimentsSection() {
                   {activeExp.id === 'exp-01' && <ExamPassPrototype />}
                   {activeExp.id === 'exp-02' && <StudentFlexPrototype />}
                   {activeExp.id === 'exp-03' && <ValueReceiptPrototype />}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
 
               {/* Balances vertical weight & surfaces test rigor directly */}

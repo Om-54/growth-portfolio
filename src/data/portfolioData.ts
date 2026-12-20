@@ -98,10 +98,10 @@ export const CANDIDATE_PROFILE = {
 };
 
 export const HERO_CONTENT = {
-  eyebrow: 'THE GROWTH LAB · PRODUCT & USER GROWTH',
+  eyebrow: "THE GROWTH LAB · EARLY-CAREER GROWTH · B.TECH '27",
   headline: 'Reverse-engineering how products grow—from onboarding friction to unit economics.',
   supporting:
-    "I'm Omprakash Rahangdale, an Electronics Engineering undergrad ('27) combining product funnel teardowns, pricing research, and React prototyping with real distribution: 120+ campaign videos shipped at Lemon Ideas and a 1,250+ student campus community led for Google Gemini.",
+    "I'm Omprakash Rahangdale (YCCE Nagpur, expected July 2027). I pair funnel teardowns, pricing research, and React prototyping with execution: 120+ outreach videos shipped at Lemon Ideas and monthly Gemini workshops across a 1,250+ student campus.",
   primaryCta: 'Explore Case Studies →',
   secondaryCta: 'Try the Growth Playground',
   tertiaryCta: 'Download Resume (PDF) ↗',
@@ -114,7 +114,8 @@ export const HERO_LOOP_NODES = [
     label: 'ACQUIRE',
     shortDesc: 'Search intent & campus distribution',
     question: 'How do high-intent users discover the product without wasted ad spend?',
-    artifactLabel: 'Google Gemini Campus Reach (1,250+ students)',
+    artifactLabel: 'Google Gemini Campus Reach (1,250+ footprint)',
+    ctaLabel: 'Inspect experience',
     target: '#experience',
   },
   {
@@ -124,6 +125,7 @@ export const HERO_LOOP_NODES = [
     shortDesc: 'Shortening time to first useful value',
     question: 'Where does a new user stall between signup and their first useful outcome?',
     artifactLabel: 'LinkedIn 24–48h Activation & Goal-Based Onboarding',
+    ctaLabel: 'Inspect onboarding spec',
     target: 'route:linkedin',
   },
   {
@@ -133,6 +135,7 @@ export const HERO_LOOP_NODES = [
     shortDesc: 'Recurring triggers & habit loops',
     question: 'What brings a user back next week without relying on push spam?',
     artifactLabel: 'LinkedIn Network → Content → Opportunities Loop',
+    ctaLabel: 'Inspect retention loop',
     target: 'route:linkedin',
   },
   {
@@ -141,7 +144,8 @@ export const HERO_LOOP_NODES = [
     label: 'COMPOUND',
     shortDesc: 'Contribution margin & referral flywheel',
     question: 'Does conversion stay profitable once inference cost, churn, and fees hit?',
-    artifactLabel: 'AI Subscription Paradox: 4.62% Margin Parity',
+    artifactLabel: 'AI Paradox Model: 4.62% margin vs. 4.01% rev. parity',
+    ctaLabel: 'Inspect margin model',
     target: 'external:paradox',
   },
 ] as const;
@@ -164,8 +168,8 @@ export const HERO_PROOF_ANCHORS: ProofAnchor[] = [
   {
     id: 'campus',
     metric: '1,250+',
-    title: 'Students Reached',
-    detail: 'Sole Google Gemini Student Ambassador running monthly AI workshops at YCCE Nagpur',
+    title: 'Student Campus Reach',
+    detail: 'Sole Google Gemini Student Ambassador running monthly AI workshops at YCCE Nagpur (Aug 2025 – Feb 2026)',
     href: '#experience',
   },
   {
@@ -452,7 +456,7 @@ export const BUILDS_AND_ACHIEVEMENTS: BuildAchievementItem[] = [
     title: 'Hiring Wallah — Recruitment Tech Concept & GTM Case',
     subtitle: 'Competitive Bottleneck Analysis + Live Pitch',
     summary:
-      'Audited Naukri.com, LinkedIn, and Apna to diagnose early-career recruitment friction—benchmarking reported 36-day average hiring cycles and 75%+ underqualified applicant screening noise—and pitched a focused positioning, GTM, and revenue model live.',
+      'Audited Naukri.com, LinkedIn, and Apna to diagnose early-career recruitment friction—citing pitch-deck benchmark figures (36-day hiring cycle; 75%+ underqualified applicant noise; primary external sources not archived in repo)—and pitched a focused positioning, GTM, and revenue model live.',
     tags: ['Market Sizing', 'Competitive Audit', 'GTM Strategy'],
     linkUrl: '#case-studies',
     linkLabel: 'View Case Summary ↓',
@@ -474,7 +478,7 @@ export const BUILDS_AND_ACHIEVEMENTS: BuildAchievementItem[] = [
     title: 'Smart India Hackathon 2025 — National Finalist',
     subtitle: 'Team SpiritX · Research, Solution Design & Wireframing',
     summary:
-      'Advanced to the National Finals of SIH 2025 with Team SpiritX, leading problem research, structured solution framing, and product wireframing under national evaluation criteria.',
+      'Advanced to the National Finals of SIH 2025 with Team SpiritX, contributing to problem research, structured solution framing, and product wireframing under national evaluation criteria.',
     tags: ['National Finalist', 'Wireframing', 'User Research'],
   },
   {
@@ -572,5 +576,280 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     fullWidth: 1189,
     fullHeight: 1683,
     aspectOrientation: 'portrait',
+  },
+];
+
+export type ExperimentStage =
+  | 'Acquisition'
+  | 'Activation'
+  | 'Retention'
+  | 'Referral'
+  | 'Monetization';
+
+export interface ProposedExperiment {
+  id: string;
+  stage: ExperimentStage;
+  title: string;
+  problem: string;
+  observation: string;
+  hypothesis: string;
+  intervention: string;
+  primaryMetric: string;
+  guardrailMetric: string;
+  expectedLearning: string;
+  risk: string;
+}
+
+export const EXPERIMENT_LIBRARY: ProposedExperiment[] = [
+  {
+    id: 'EXP-A',
+    stage: 'Acquisition',
+    title: 'Task-Matched Campus Demo Landing vs. Generic Feature Poster',
+    problem:
+      'Student AI communities often earn clicks from broad posters ("Learn AI!") that fail to convert into actual workshop attendance or tool trials.',
+    observation:
+      'During campus Ambassador workshops, students engage fastest with single-task workflows (lab-report structuring, exam revision) over feature lists.',
+    hypothesis:
+      'Framing acquisition creatives around one concrete academic job-to-be-done with a matching starter template will lift registration-to-attendance rate vs. a generic poster.',
+    intervention:
+      'Split campus WhatsApp/Instagram promo links into Control (general AI workshop poster) vs. Variant (task-specific landing card + 1-click prompt preview).',
+    primaryMetric: 'Verified RSVP-to-attendance rate within 72 hours of invite.',
+    guardrailMetric: 'Channel mute/unsubscribe rate + post-event relevance score.',
+    expectedLearning:
+      'Which student use-case messaging pulls higher-intent attendees without over-promising tool capability.',
+    risk: 'Narrowing copy too tightly may shrink raw top-of-funnel impressions among non-exam cohorts.',
+  },
+  {
+    id: 'EXP-B',
+    stage: 'Acquisition',
+    title: 'Role-Matched Case Study Entry URLs for Hiring Shares',
+    problem:
+      'Generic portfolio homepage links force hiring managers arriving from cold DMs or LinkedIn to hunt for the relevant teardown.',
+    observation:
+      'Outbound applications referencing a specific problem (pricing vs. activation) benefit from an entry surface mirroring the role brief.',
+    hypothesis:
+      'Routing outbound referrals directly to role-matched teardown URLs (with tailored OG metadata and 60s summary) increases case-study completion vs. homepage-only sharing.',
+    intervention:
+      'Test direct links to AI Paradox / LinkedIn case study routes for Product Growth roles vs. homepage link (measurable only if privacy-friendly events are added).',
+    primaryMetric: 'Scroll depth to experiment/metrics section or direct resume/email action.',
+    guardrailMetric: 'Bounce rate and inability to locate bio/graduation timeline within 15s.',
+    expectedLearning:
+      'Whether problem-first entry points compress time-to-trust more effectively than bio-first homepages.',
+    risk: 'Small recruiter sample sizes limit inference to directional qualitative feedback rather than statistical significance.',
+  },
+  {
+    id: 'EXP-C',
+    stage: 'Activation',
+    title: 'Single-Template First Session for AI & Dev Workspaces',
+    problem:
+      'New users landing on a blank canvas or open prompt box face decision paralysis and leave before completing one useful task.',
+    observation:
+      'Blank-state tools force users to learn both what to ask and how the interface works at the same time.',
+    hypothesis:
+      'Pre-loading 3 role-based starter templates (Study Note Parser, SQL Debugger, Interview Prep Rubric) inside Session 1 shortens time-to-first-output and lifts Day-1 activation.',
+    intervention:
+      'A/B test empty prompt screen (Control) vs. 3 clickable one-tap starter cards directly above the prompt bar (Variant).',
+    primaryMetric: '% of new users completing a first useful output (copy/export/edit) within 10 minutes.',
+    guardrailMetric: 'Template-picker bounce rate + % of power users dismissing templates immediately.',
+    expectedLearning:
+      'Whether structured scaffolding accelerates aha-moments without slowing experienced builders.',
+    risk: 'Over-templating may anchor users to narrow toy demos and mask deeper product capability.',
+  },
+  {
+    id: 'EXP-D',
+    stage: 'Retention',
+    title: 'Outcome-Triggered Weekly Digest vs. Fixed Broadcast Push',
+    problem:
+      'Scheduled "come back to our app" notifications train users to mute alerts once messages feel detached from real progress.',
+    observation:
+      'Utility products retain best when return triggers tie directly to unfinished work or relevant opportunities (replies, drafts, deadlines).',
+    hypothesis:
+      'Sending reminders only when an account-specific event occurs (reply, draft due, deadline) will raise 14-day return rate while lowering opt-outs vs. fixed weekly blasts.',
+    intervention:
+      'Hold out 50% on scheduled digest (Control) vs. event-triggered personal digest capped at 1 send/week (Variant).',
+    primaryMetric: '14-day repeat active session rate originating from notification clicks.',
+    guardrailMetric: 'Notification disable/email unsubscribe rate + user complaint reports.',
+    expectedLearning:
+      'Optimal threshold between signal utility and quiet periods before re-engagement decays.',
+    risk: 'Low-activity users may receive zero triggers and drift quietly—requiring a separate dormant check.',
+  },
+  {
+    id: 'EXP-E',
+    stage: 'Retention',
+    title: 'Visible Progress Checkpoints vs. Daily Login Streaks',
+    problem:
+      'High initial motivation during exam or placement prep drops sharply mid-week when users cannot see cumulative headway.',
+    observation:
+      'Visible mastery checkpoints sustain self-directed learning habits better than punitive daily login streaks for episodic student schedules.',
+    hypothesis:
+      'Replacing arbitrary login streaks with topic-mastery checkpoints ("3/10 core placement modules reviewed") will raise Week-3 active retention without streak-break churn.',
+    intervention:
+      'Compare Control (daily login streak badge) vs. Variant (cumulative non-punitive milestone tracker + resume-where-you-left-off card).',
+    primaryMetric: 'Week-3 retention among users who completed Session 1.',
+    guardrailMetric: 'Average session length and self-reported pressure/annoyance feedback.',
+    expectedLearning:
+      'Whether durable competence cues outperform punitive streak mechanics for episodic users.',
+    risk: 'Non-punitive trackers may lose short-term daily urgency for gamification-responsive users.',
+  },
+  {
+    id: 'EXP-F',
+    stage: 'Referral',
+    title: 'Co-Creation Output Sharing vs. Header "Invite a Friend" Banner',
+    problem:
+      'Cash/credit invite banners often attract low-intent bonus hunters and feel transactional inside student and creator networks.',
+    observation:
+      'Users naturally share artifacts that make them look useful or prepared (clean study sheets, comparisons, interactive calculators).',
+    hypothesis:
+      'Adding a watermark-light "Share editable link" CTA at the moment a user finishes a useful artifact drives higher activated referred signups than a persistent header referral banner.',
+    intervention:
+      'Test Control (static "Invite & get credit" nav link) vs. Variant (post-export "Share read-only snapshot" CTA with duplicate option).',
+    primaryMetric: 'Referred visitor → activated user conversion within 7 days of share click.',
+    guardrailMetric: 'Spam/invalid-invite flags + export completion drop-off rate.',
+    expectedLearning:
+      'Whether product-native artifact utility produces stickier referred cohorts than incentive bribes.',
+    risk: 'Users may hesitate to share work-in-progress outputs unless privacy defaults cleanly to view-only.',
+  },
+  {
+    id: 'EXP-G',
+    stage: 'Monetization',
+    title: 'Usage-Context Paywall Trigger vs. Signup Hard Wall',
+    problem:
+      'Showing an upgrade modal immediately on signup blocks users before they experience core value, pushing churn to free substitutes.',
+    observation:
+      'Price sensitivity in student markets collides with unfamiliar value—users pay when upgrading solves an active bottleneck they just hit.',
+    hypothesis:
+      'Deferring the upgrade prompt until a user hits their second completed task requiring higher limits/export depth lifts free-to-paid conversion while protecting Day-7 retention.',
+    intervention:
+      'Compare Control (upfront paid banner on signup) vs. Variant (inline prompt after 2nd core output naming the exact limit unlocked + transparent non-auto-renewing option).',
+    primaryMetric: '30-day free-to-paid conversion AND net contribution margin per 1,000 signups.',
+    guardrailMetric: 'Day-7 free-cohort retention, checkout abandonment, and refund complaints.',
+    expectedLearning:
+      'Which bottleneck moment reflects genuine willingness to pay rather than accidental curiosity clicks.',
+    risk: 'Generous free limits may cannibalize early upgrades—requires tracking cohorts past Day 30.',
+  },
+];
+
+export interface ExperienceArc {
+  id: string;
+  badge: string;
+  context: string;
+  contribution: string;
+  output: string;
+  learning: string;
+}
+
+export const EXPERIENCE_ARCS: Record<string, ExperienceArc> = {
+  'google-ambassador': {
+    id: 'google-ambassador',
+    badge: 'INDIVIDUAL ROLE',
+    context: 'Campus initiative bringing Google Gemini workflows to a 1,250+ student engineering college.',
+    contribution: 'Selected as YCCE sole ambassador; ran monthly live demos, moderated campus AI channel, and filed monthly reports.',
+    output: '7-month workshop cadence, peer channel, and structured program reporting (no unverified DAU totals claimed).',
+    learning: 'Adoption stalls on task fit, not awareness—students engage when shown one workflow for tonight’s assignment.',
+  },
+  'lemon-ideas': {
+    id: 'lemon-ideas',
+    badge: 'ROLE + DELIVERABLES',
+    context: 'Nagpur incubator running recurring founder/student programs (Gupshup, Ideathon, INNOPRENEURS S11).',
+    contribution: 'Individual video & graphic production; team event execution on site for S11 Finale (19 Apr 2025).',
+    output: 'Reported 120+ videos & 50+ creatives across IG/YT/LI; official experience cert + S11 appreciation letter.',
+    learning: 'Output velocity matters, yet volume alone cannot prove downstream conversion—pushing me toward funnel diagnostics.',
+  },
+  'hiring-wallah': {
+    id: 'hiring-wallah',
+    badge: 'CONCEPT · PITCH',
+    context: 'Early-career hiring fatigue across Naukri, LinkedIn, and Apna.',
+    contribution: 'Competitive benchmarking, two-sided GTM sequencing, monetization logic, and live pitch delivery.',
+    output: 'Structured GTM pitch citing deck benchmarks (36-day cycle; 75%+ noise — sources unarchived).',
+    learning: 'In two-sided marketplaces, improving supply signal quality beats pouring more applicants into a noisy funnel.',
+  },
+  muleguard: {
+    id: 'muleguard',
+    badge: 'BUILD · PROTOTYPE',
+    context: 'Fintech investigation workflow inspecting suspicious transactions & mule-account networks.',
+    contribution: 'Built interactive React/TS/Tailwind graph UI connected to FastAPI/Python over mock banking data.',
+    output: 'Inspectable public repo (Om-54/muleguard) showing working prototype fluency.',
+    learning: 'Trust-sensitive users act on risk scores only when the reasoning behind the flag is transparent.',
+  },
+  'sih-2025': {
+    id: 'sih-2025',
+    badge: 'TEAM · SPIRITX',
+    context: 'National-level engineering hackathon evaluated on feasibility and solution criteria.',
+    contribution: 'Contributed to problem research, solution design, and product wireframing inside Team SpiritX.',
+    output: 'National Finalist recognition (SIH 2025).',
+    learning: 'Early problem scoping and clear user flows save more iteration time than late-stage polish.',
+  },
+  'iit-patna': {
+    id: 'iit-patna',
+    badge: 'PITCH FINALIST',
+    context: 'Collegiate startup pitch and business-model evaluation competition.',
+    contribution: 'Structured and pitched problem-solution fit, distribution wedge, and unit-economics logic.',
+    output: 'Finalist stage at IIT Patna Startup Showdown.',
+    learning: 'Evaluators test distribution economics quickly—forcing assumptions out of prose into concrete unit logic.',
+  },
+  'mgi-ideathon': {
+    id: 'mgi-ideathon',
+    badge: 'TEAM',
+    context: 'Collegiate product ideation competition with 75+ participating teams.',
+    contribution: 'Framed the user problem and practical solution scope within the competing team.',
+    output: '5th rank overall among 75+ teams.',
+    learning: 'Narrow, observable user problems consistently beat broad feature wishlists.',
+  },
+  'capgemini-agentifai': {
+    id: 'capgemini-agentifai',
+    badge: 'TEAM',
+    context: 'Applied AI agent workflow buildathon.',
+    contribution: 'Collaborated on designing multi-step AI agent workflows inside the competing team.',
+    output: 'Qualified for the Deep Dive Round (2026).',
+    learning: 'Chaining AI steps introduces latency and reliability trade-offs that directly shape UX friction and trust.',
+  },
+};
+
+export interface PracticeFunnelStage {
+  step: string;
+  stage: string;
+  widthPct: number;
+  goal: string;
+  friction: string;
+  signal: string;
+  builtResponse: string;
+}
+
+export const GROWTH_IN_PRACTICE_FUNNEL: PracticeFunnelStage[] = [
+  {
+    step: '01',
+    stage: 'Portfolio Visit',
+    widthPct: 100,
+    goal: "Verify role fit, graduation year ('27), and credibility in <10s.",
+    friction: 'Unclear seniority, heavy intro curtains, or mobile clutter.',
+    signal: 'Hero bounce, scroll depth past fold, or Recruiter Mode toggle.',
+    builtResponse: 'Instant paint (opacity: 1), Recruiter Mode fast-track, header Resume link.',
+  },
+  {
+    step: '02',
+    stage: 'Case Study Exploration',
+    widthPct: 74,
+    goal: 'Judge analytical rigor and honesty vs. generic templates.',
+    friction: 'Walls of text or unverified metrics eroding hiring trust.',
+    signal: 'Teardown opens, section dwell, and Playground slider interactions.',
+    builtResponse: 'Interactive sandboxes, 60s brief, Verified vs. Proposed epistemic labels.',
+  },
+  {
+    step: '03',
+    stage: 'Resume Review',
+    widthPct: 50,
+    goal: 'Cross-check dates, education, credentials, and team roles.',
+    friction: 'Date mismatches or buried certificates slowing verification.',
+    signal: 'Resume PDF opens and credential lightbox inspections.',
+    builtResponse: 'Certificate scans in-page + direct PDF access at 4 touchpoints.',
+  },
+  {
+    step: '04',
+    stage: 'Contact',
+    widthPct: 30,
+    goal: 'Start a low-friction screening conversation.',
+    friction: 'Forced forms, buried email, or unclear timezone/availability.',
+    signal: 'mailto: clicks, Copy Email confirmations, LinkedIn/GitHub exits.',
+    builtResponse: '1-click Copy Email + mailto: + IST timezone & Expected July 2027 note.',
   },
 ];

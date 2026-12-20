@@ -26,13 +26,16 @@ export function CaseStudiesSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Case Study 01 — Flagship Interactive Research App */}
-            <article className="specimen-card specimen-card-interactive lg:col-span-6 overflow-hidden flex flex-col justify-between bg-[#FAF8F2]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Case Study 01 — Flagship Lead Feature (7 cols asymmetric!) */}
+            <article className="specimen-card specimen-card-interactive lg:col-span-7 overflow-hidden flex flex-col justify-between bg-[#FAF8F2]">
               <div>
                 {/* Top Forest Header Band */}
                 <div className="bg-[#173F35] text-[#F5F2E9] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#20231F]">
-                  <span className="font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#D7ED91]">
+                  <span
+                    style={{ viewTransitionName: 'cs-paradox-badge' }}
+                    className="font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#D7ED91]"
+                  >
                     CASE STUDY 01 · MONETIZATION &amp; PRICING RESEARCH
                   </span>
                   <span className="font-data text-[11px] px-2 py-0.5 rounded bg-[#112F27] text-[#F5D66E] border border-[#F5D66E]/35">
@@ -171,7 +174,10 @@ export function CaseStudiesSection() {
                     Secondary Research + Pricing Audit + Unit-Economics Simulator · n = 0
                   </div>
 
-                  <h3 className="font-editorial text-[28px] sm:text-[31px] leading-tight text-[#20231F]">
+                  <h3
+                    style={{ viewTransitionName: 'cs-paradox-title' }}
+                    className="font-editorial text-[30px] sm:text-[34px] leading-tight text-[#20231F]"
+                  >
                     The AI Subscription Paradox
                   </h3>
 
@@ -214,12 +220,15 @@ export function CaseStudiesSection() {
               </div>
             </article>
 
-            {/* Case Study 02 — Native Interactive Case Study */}
-            <article className="specimen-card specimen-card-interactive lg:col-span-6 overflow-hidden flex flex-col justify-between bg-[#FAF8F2]">
+            {/* Case Study 02 — Native Interactive Case Study (5 cols asymmetric!) */}
+            <article className="specimen-card specimen-card-interactive lg:col-span-5 overflow-hidden flex flex-col justify-between bg-[#FAF8F2]">
               <div>
                 {/* Top Cobalt Header Band */}
                 <div className="bg-[#1D56B8] text-[#F5F2E9] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#20231F]">
-                  <span className="font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#F5F2E9]">
+                  <span
+                    style={{ viewTransitionName: 'cs-linkedin-badge' }}
+                    className="font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#F5F2E9]"
+                  >
                     CASE STUDY 02 · ACTIVATION &amp; GROWTH LOOPS
                   </span>
                   <span className="font-data text-[11px] px-2 py-0.5 rounded bg-[#E6EEF9] text-[#1D56B8] font-bold">
@@ -229,7 +238,10 @@ export function CaseStudiesSection() {
 
                 {/* Custom Vector Loop Thumbnail */}
                 <div className="px-5 pt-5">
-                  <div className="rounded-[10px] border border-[#DAD4C4] bg-[#F5F2E9] p-4">
+                  <div
+                    style={{ viewTransitionName: 'cs-linkedin-visual' }}
+                    className="rounded-[10px] border border-[#DAD4C4] bg-[#F5F2E9] p-4"
+                  >
                     <svg
                       viewBox="0 0 460 155"
                       className="w-full h-auto block"
@@ -398,7 +410,10 @@ export function CaseStudiesSection() {
                     Independent Product Teardown · Proposed A/B Spec · Zero Fabricated Metrics
                   </div>
 
-                  <h3 className="font-editorial text-[28px] sm:text-[31px] leading-tight text-[#20231F]">
+                  <h3
+                    style={{ viewTransitionName: 'cs-linkedin-title' }}
+                    className="font-editorial text-[28px] sm:text-[31px] leading-tight text-[#20231F]"
+                  >
                     LinkedIn: A User Growth Case Study
                   </h3>
 
@@ -426,7 +441,7 @@ export function CaseStudiesSection() {
                   }}
                   className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[9px] bg-[#1D56B8] text-[#F5F2E9] text-[13px] font-bold hover:bg-[#174494] transition-colors"
                 >
-                  <span>Read Full Native Breakdown</span>
+                  <span>Read Native Breakdown</span>
                   <ArrowRight
                     className="w-4 h-4 text-[#F5F2E9] transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -439,7 +454,7 @@ export function CaseStudiesSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 min-h-[44px] px-2 font-data text-[12px] font-bold text-[#1D56B8] hover:underline"
                 >
-                  <span>Original Notion Write-Up</span>
+                  <span>Original Notion</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>

@@ -2,6 +2,7 @@ import { AboutSection } from '../components/AboutSection';
 import { CaseStudiesSection } from '../components/CaseStudiesSection';
 import { ContactFooter } from '../components/ContactFooter';
 import { ExperienceCredentials } from '../components/ExperienceCredentials';
+import { GrowthInPracticeSection } from '../components/GrowthInPracticeSection';
 import { GrowthMindsetLab } from '../components/GrowthMindsetLab';
 import { GrowthPlayground } from '../components/GrowthPlayground';
 import { GrowthToolkitBento } from '../components/GrowthToolkitBento';
@@ -33,6 +34,7 @@ export function HomePage() {
         <AboutSection />
         <ExperienceCredentials />
         <CaseStudiesSection />
+        <GrowthInPracticeSection />
       </main>
 
       <ContactFooter currentRoute="home" />

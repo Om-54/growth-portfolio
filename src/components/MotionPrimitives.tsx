@@ -2,6 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+export const RAIL_EASE = [0.33, 1, 0.68, 1] as const;
+export const TACTILE_SPRING = { type: 'spring' as const, stiffness: 420, damping: 32, mass: 0.7 };
+export const DIAL_SPRING = { type: 'spring' as const, stiffness: 280, damping: 28, mass: 0.8 };
+export const DELTA_POP_SPRING = { type: 'spring' as const, stiffness: 460, damping: 22, mass: 0.6 };
+
+export const MOTION_DURATIONS = {
+  micro: 0.16,
+  transition: 0.24,
+  arcTrace: 0.42,
+  vtMorph: 0.28,
+  beadCycleMs: 2800,
+} as const;
 
 /**
  * Lightweight section wrapper — renders immediately at opacity: 1 with zero

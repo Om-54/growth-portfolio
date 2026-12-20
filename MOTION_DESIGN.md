@@ -2,7 +2,7 @@
 
 **Owner:** Agent 01 — Creative Director & Motion Researcher  
 **Target Repository:** `growth-portfolio` (**The Growth Lab** — Omprakash Rahangdale)  
-**Status:** Design Specification (ready for implementation in `src/` — no source files modified yet)  
+**Status:** Shipped **v2.0 — Signature Edition** (aligned with live `src/`, `PipCharacter.tsx` 9-state inline SVGs, and `34`-SVG MIT Animation Pack)  
 **Design Tokens Baseline:** `src/index.css` & `src/components/MotionPrimitives.tsx`
 
 ---
@@ -18,18 +18,19 @@ The Growth Lab behaves like an architect's product-teardown desk—warm cream co
 
 | Token | Value | Use Case |
 | :--- | :--- | :--- |
-| `EDITORIAL_EASE` | `[0.22, 1, 0.36, 1]` | Existing baseline in `MotionPrimitives.tsx`; panel swaps, drawers, card settles, route fades. |
-| `TACTILE_SPRING` | `{ stiffness: 420, damping: 32, mass: 0.7 }` | Shared-element `layoutId` pills, A/B switches, Pip articulated joint snaps. |
-| `DIAL_SPRING` | `{ stiffness: 280, damping: 28 }` | Simulator bars, pricing caliper slides, gauge ticks. |
-| `MICRO_MS` | `140ms – 200ms` | Hover states, icon nudges, copy confirmations, focus rings. |
-| `TRANSITION_MS` | `220ms – 360ms` | Accordions, tab content swaps, modal/lightbox entry, filter reflows. |
-| `CHOREO_MS` | `450ms – 700ms` | SVG path draws (`stroke-dashoffset`), Case Study header morphs. Never exceed `750ms`. |
+| `EDITORIAL_EASE` | `[0.22, 1, 0.36, 1]` | Panel swaps, drawers, card settles, route fades. |
+| `RAIL_EASE` | `[0.33, 1, 0.68, 1]` | SVG signal beads, drafting-rail pulses, network edge flow. |
+| `TACTILE_SPRING` | `{ stiffness: 420, damping: 32, mass: 0.7 }` | Shared-element `layoutId` pills, A/B switches, Pip pose snaps. |
+| `DIAL_SPRING` | `{ stiffness: 280, damping: 28, mass: 0.8 }` | Simulator dual bars, funnel band `scaleY`, Vernier tick ruler. |
+| `DELTA_POP_SPRING` | `{ stiffness: 460, damping: 22, mass: 0.6 }` | Playground signed baseline delta badges. |
+| `MICRO_MS` / `TRANSITION_MS` / `CHOREO_MS` | `160ms` / `240ms` / `280–420ms` | Hovers, filter swaps, View Transition morphs & SVG arc pulses. |
 
-### Engineering Guardrails
-- **GPU-only hot path:** Animate `transform`, `opacity`, `clip-path`, and SVG `stroke-dashoffset`. Replace width-animated bars (e.g., LinkedIn reading progress bar and Playground funnel bars) with `transform: scaleX(...)` anchored at `transform-origin: left`.
-- **Existing Motion stack:** Keep `<LazyMotion features={domAnimation} strict>` and `<MotionConfig reducedMotion="user">` in `src/App.tsx`. Do **not** upgrade to `domMax` or add `lottie-web`.
-- **LCP safety:** Primary hero `<h1>`, supporting paragraph, and CTA buttons remain synchronously painted at `opacity: 1` on initial frame—zero IntersectionObserver opacity-0 gates above the fold.
-- **Pointer & motion guards:** Guard magnetic shifts, spotlight radials, and tilt micro-physics behind `(hover: hover) and (pointer: fine)` and `!reducedMotion`.
+### Engineering Guardrails (v2.0 Shipped)
+- **GPU-only hot path:** Animate `transform` (`translate3d`, `scale`, `scaleX`, `scaleY`), `opacity`, `offset-distance`, and SVG `stroke-dashoffset`. All Playground dual bars, Vernier ruler, funnel schematic, and ReadingProgressBar use GPU transforms.
+- **LazyMotion + `domMax`:** Both root and CS01 wrap in `<LazyMotion features={loadMotionFeatures} strict>` + `<MotionConfig reducedMotion="user">` so `layoutId` sliding pills work natively while `m.*` keeps code strict and modular.
+- **Inline-pausable Pip (9 States):** `PipCharacter.tsx` renders an inline React SVG robot assistant (`welcome`, `observing`, `thinking`, `researching`, `pointing`, `experimenting`, `aha`, `celebrating`, `signoff`) so `[data-in-view="false"]` and `html[data-recruiter-mode="true"]` immediately freeze eye blinks, antenna pulses, loupe sweeps, and flask bubbles.
+- **LCP safety:** Hero `<h1>` on all 3 routes paints synchronously at `opacity: 1`; `scripts/postbuild-pages.mjs` injects route-scoped `<link rel="modulepreload">` chunks and a pre-rendered static LinkedIn shell; CS01 lazy-loads Recharts sections behind `Suspense` with fixed `min-h` placeholders.
+- **Pointer & motion guards:** Magnetic shifts, 3-plane hero parallax, and radial spotlight are guarded behind `(hover: hover) and (pointer: fine)` and `!reducedMotion && !recruiterMode`.
 
 ---
 
@@ -113,125 +114,49 @@ Every card inside `GrowthToolkitBento.tsx` (`TOOLKIT_BENTO`) carries its own bes
 
 ---
 
-## 4. Behavior Matrix (Desktop vs. Mobile vs. Reduced Motion vs. Recruiter Mode)
+## 4. Shipped Behavior Matrix (v2.0 — Signature Edition)
 
 | Feature | Desktop (`≥1024px`, `hover: fine`) | Mobile / Touch (`≤767px`, `coarse`) | Reduced Motion (`reduce`) | Recruiter Mode (`ON`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **LCP Hero Headline & CTA** | Immediate `opacity: 1` | Immediate `opacity: 1` | Immediate `opacity: 1` | Immediate `opacity: 1` |
-| **Hero Pointer Spotlight & Chip Parallax** | Active (`±4px`, rAF throttled) | Disabled (no listener attached) | Disabled | Disabled |
-| **`MagneticButton`** | Active (`±3px` clamped) | Disabled | Disabled | Disabled |
-| **Bento 8-Card Micro-SVGs** | Plays on hover/focus/expand | Plays once when card expands | Renders final resting state | Static resting state (expand still instant) |
-| **Playground Funnel Bars & Numbers** | Smooth `scaleX` (`220ms`) + `AnimatedNumber` (`240ms`) | Smooth `scaleX` (`180ms`) + `AnimatedNumber` (`180ms`) | Instant jump | Instant jump |
-| **Shared `layoutId` Tab/Filter Pills** | Spring slide (`TACTILE_SPRING`) | Fast slide (`160ms` ease) | Instant color swap | Instant color swap |
-| **View Transitions (`Home ↔ Case Studies`)** | Shared morph (`title` + `badge`) | Subtle `140ms` cross-fade | Instant swap | Instant swap |
-| **Reading Progress Bar** | GPU `scaleX` linked to scroll | GPU `scaleX` linked to scroll | GPU `scaleX` (instant) | GPU `scaleX` (instant) |
-| **Character "Pip"** | All 6 poses + subtle eye/led drift | Compact static-anchored corner pose; no idle drift | Static SVG pose (no pulse/loop) | Parked still (`welcome` / `signoff` only, minimal footprint) |
-| **Easter Eggs (§6)** | All 4 enabled | Tap-Pip + Playground caption + Console only | Console + non-animated text notes only | **Muted / Disabled** (zero distractions) |
-| **Sticky Utility / Contact** | Full nav + Recruiter Mode toggle | Clean drawer + `44px` tap targets | Full access | Surfaces Resume PDF + Proof jump matrix at top |
+| **LCP Hero Headline & CTA (all 3 routes)** | Immediate `opacity: 1` | Immediate `opacity: 1` | Immediate `opacity: 1` | Immediate `opacity: 1` |
+| **Hero Loop Arcs, Signal Bead & 3-Plane Parallax** | Active dashed pulse + `offset-path` bead + `±4px` parallax + Vernier ruler | Tap node swaps active arc; **zero** parallax listener | Static highlighted arc | Static highlighted arc; ambient dots hidden |
+| **Growth Journey Rail (`OBSERVE → LEARN`)** | Horizontal rail, `scaleX` fill, `layoutId` underline, ping halo | Compact vertical rail, `44px+` taps | Instant station highlight | Instant station highlight |
+| **Experiment Library (7 Specs)** | `layoutId="exp-lib-pill"` + `AnimatePresence` (`mode="popLayout"`) | Instant pill swap + fade | Instant swap | Instant swap |
+| **Growth in Practice Funnel** | Wide cascading SVG (`920×120`) + staggered GPU flow dots | Compact scaled SVG, paused off-screen | Static resting dots | Static resting dots |
+| **Playground Dual Bars & Funnel Schematic** | Ghost baseline tick + `DIAL_SPRING` live `scaleX` + delta pop + `layoutId` pills | Smooth `scaleX` + instant readable delta | Instant jump | Instant jump |
+| **LinkedIn `NetworkEffectGraph`** | CSS `--dx/--dy` directional edge dots (active edges only, paused off-screen) | Tap node highlights edges | Static active edges | Static active edges |
+| **View Transitions (`Home ↔ Case Studies`)** | Named morph (`cs-linkedin-*`, `cs-paradox-*`, `280ms`) | Fast cross-fade / instant | Instant (`0.01ms`) | Instant (`0.01ms`) |
+| **Character "Pip" (9 Inline States)** | Inline-pausable subtle nod/blink/loupe/bubble + `TACTILE_SPRING` pose change | Compact resting pose; tap Easter egg | Static SVG pose | Calm static (`opacity-80`), Easter egg muted |
+| **Easter Eggs** | Triple-click Pip + Growth Rocket + Console card | Tap-enabled | Non-animated text note only | **Hidden / Disabled** |
 
 ---
 
-## 5. Signature Animated Character Specification: **"Pip"**
+## 5. Shipped Signature Character ("Pip" — 9 Inline-Pausable States)
 
-> **Design Rule:** Pip is **NOT** a childish cartoon mascot, robot emoji, or floating chatbot widget. Pip is a minimal, architectural **Growth Lab Desk Assistant**—think a Dieter Rams brass drafting caliper fused with an editorial magnifying lens resting on a folded lab notebook.
-
-### Visual Construction Spec
-- **Canvas:** `viewBox="0 0 80 80"` (rendered `44px–72px` inline/margin-anchored — never covering text or obstructing mobile scrolling).
-- **Stroke System:** Uniform `1.8px` Charcoal `#20231F`, `stroke-linecap="round"`, `stroke-linejoin="round"` (matches Case Study 01's `EditorialCharacters.tsx` ink grammar).
-- **Anatomy & Palette:**
-  1. **Notebook Base Slab:** Compact perspective folio in Paper `#FAF8F2` with Forest `#173F35` spine strip.
-  2. **Pivot Arm & Brass Hinge:** Articulated two-link drafting arm joined by an Amber/Brass `#F5D66E` circular rivet (`r=4`).
-  3. **Optical Sensor Head:** Geometric cylindrical bezel in Forest `#173F35` housing a crisp Cream glass lens ring and a single **Lime `#D7ED91` optical LED pupil dot** (subtle angle travel `±2.5px` max — never human cartoon eyes or mouths).
-  4. **Bookmark / Signal Tab:** Tiny chamfered metal flag in Cobalt `#1D56B8` (analysis), Lime `#D7ED91` (verified/ok), or Terracotta `#C85A32` (friction alert).
-
-### The 6 Expressive Poses
-
-| Pose Key | Filename | Mechanical Geometry | Animation Behavior | Trigger & Placement |
-| :--- | :--- | :--- | :--- | :--- |
-| `welcome` | `pip-welcome.svg` | Head tilted `+8°` toward headline, aperture open, notebook spine upright. | Single calm lime LED double-blink (`0.6s`) on mount; static thereafter. | Hero `SPECIMEN 00` outer top-right rim (inline chip on mobile). |
-| `observing` | `pip-observing.svg` | Arm extended `+12°` forward, optical ring narrowed (`r` −15%), Cobalt tab level. | Slow `±4°` single scan sweep on hover/stage change (max 1 cycle). | Mindset Stages `01–02`; LinkedIn Case Study `01–04`. |
-| `aha` | `pip-aha.svg` | Head rises `y: -4px` at `-10°`, notebook leaf cracks slightly open, 3 geometric `#F5D66E` aperture tick rays flare outward (no cartoon bulb!). | `350ms` one-shot scale/opacity flare (`EDITORIAL_EASE`). | Mindset Stages `03–04`; Growth Playground sensitivity insight & `Show the Math`. |
-| `pointing` | `pip-pointing.svg` | Articulated arm pivots horizontal pointing toward adjacent CTA / active specimen with a `1.5px` reticle tick. | Crisp `200ms` spring settle (`TACTILE_SPRING`); single reticle pulse. | Mindset Stages `05–06` (`Inspect in...`); LinkedIn Section `05` A/B switcher. |
-| `celebrating` | `pip-celebrating.svg` | Signal flag lifts `+15°`, twin architectural `+` spark ticks flare in `#D7ED91` & `#F5D66E` (`400ms`), wide aperture. | Plays once cleanly (`1.4s` hold), then returns smoothly to resting pose. Zero confetti rain. | Email copied in `ContactFooter.tsx`; triple-click Pip Easter egg. |
-| `signoff` | `pip-signoff.svg` | Arm folds flat onto closed notebook folio like a stowed brass compass; amber rivet warm. | Optional calm lime heartbeat blink every `6s` (off in reduced motion & Recruiter Mode). | Footer Epistemic Colophon (`ContactFooter.tsx`). |
-
-**Viewport Rule:** Maximum **1 Pip visible per scroll band**. Never overlaps body copy, hero `<h1>`, portrait crop, or modal chrome.
+- **Anatomy:** Minimal geometric desk-lab assistant (`viewBox="0 0 112 112"`) with `#173F35` visor, `#FAF8F2` chassis, `#F5D66E` brass side dials, `#D7ED91` optical LED eyes (calm CSS blink disabled under `prefers-reduced-motion` / off-screen / Recruiter Mode), and pose-specific props.
+- **Rendered Inline (`src/components/growth-pack/PipCharacter.tsx`):** So `[data-in-view="false"]` and `html[data-recruiter-mode="true"]` immediately pause compositor animations.
+- **9 Semantic States (`PIP_STATE_MAP`):** `idle` (`welcome`), `curious` (`observing`), `thinking` (`thinking`), `researching` (`researching`), `analyzing` (`pointing`), `experimenting` (`experimenting`), `discovering` (`aha`), `celebrating` (`celebrating`), `reacting` (`signoff`).
+- **Easter Egg:** Triple-clicking Pip shows `"p < 0.05 or it's just vibes. Still validate margin before shipping."` (disabled in Recruiter Mode).
 
 ---
 
-## 6. 18-Element Custom Growth Animation Pack Manifest
+## 6. Shipped Custom Growth Animation Pack (v2.0 — 34 Original SVGs)
 
-Every asset below is **100% original handcrafted SVG/CSS** authored by **The Growth Lab / Omprakash Rahangdale** under the **MIT License** (see [`ASSET_LICENSES.md`](./ASSET_LICENSES.md)) — safe for standalone redistribution inside the downloadable `growth-lab-animation-pack.zip`.
+Generated deterministically by `scripts/generate_growth_pack.py` and packaged into **`public/assets/growth-lab-animation-pack.zip`** (`25,120 bytes` / `24.5 KiB`, `36` files: `README.md`, `LICENSE.md` [MIT], and `34` pure CSS-animated SVGs with embedded `@media (prefers-reduced-motion: reduce)`):
 
-**Global Asset Specs:** `1.8px` Charcoal `#20231F` stroke · `round` caps/joins · Growth Lab palette (`#F5F2E9`, `#FAF8F2`, `#173F35`, `#D7ED91`, `#1D56B8`, `#C85A32`, `#F5D66E`, `#DCECE2`, `#DCD5F3`, `#F1A58C`) · Pure inline SVG + CSS keyframes · Zero JS/Lottie dependencies.
-
-| # | Filename | Group | ViewBox | Animation Mechanic | Primary CSS Keyframe |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 01 | `pip-welcome.svg` | Character Pip | `80×80` | Lime optical LED double-blink on mount | `gl-led-greet` |
-| 02 | `pip-observing.svg` | Character Pip | `80×80` | Single-axis ±4° lens head scan | `gl-lens-scan` |
-| 03 | `pip-aha.svg` | Character Pip | `80×80` | −4px lift + 3 brass aperture tick rays | `gl-aperture-flare` |
-| 04 | `pip-pointing.svg` | Character Pip | `80×80` | Articulated arm extend + reticle ping | `gl-reticle-ping` |
-| 05 | `pip-celebrating.svg` | Character Pip | `80×80` | Flag +15° lift + twin `+` spark ticks | `gl-salute-ticks` |
-| 06 | `pip-signoff.svg` | Character Pip | `80×80` | Folded compass rest + calm 6s blink | `gl-rest-pulse` |
-| 07 | `toolkit-growth-loop.svg` | Bento 01 | `120×64` | Closed compounding arc `stroke-dashoffset` draw | `gl-arc-trace` |
-| 08 | `toolkit-research-lens.svg` | Bento 02 | `120×64` | Loupe sweep across 5 persona dot clusters | `gl-loupe-sweep` |
-| 09 | `toolkit-metric-tree.svg` | Bento 03 | `120×64` | North Star root lighting + 3-branch cascade | `gl-tree-cascade` |
-| 10 | `toolkit-ab-splitter.svg` | Bento 04 | `120×64` | 50/50 beam pivot Control ↔ Variant + flag | `gl-split-flip` |
-| 11 | `toolkit-retention-scrub.svg` | Bento 05 | `120×64` | Playhead sweep lifting `IG · YT · LI` beats | `gl-beat-scrub` |
-| 12 | `toolkit-wireframe-snap.svg` | Bento 06 | `120×64` | Blueprint dashes snapping to card + crosshair | `gl-layer-snap` |
-| 13 | `toolkit-pricing-caliper.svg` | Bento 07 | `120×64` | Horizontal caliper sliding `₹399 → ₹199` | `gl-caliper-slide` |
-| 14 | `toolkit-evidence-stamp.svg` | Bento 08 | `120×64` | 4 evidence chips settling on ledger lines | `gl-ledger-stamp` |
-| 15 | `stamp-epistemic-badge.svg` | Editorial Mark | `96×48` | Circular specimen seal ink-press settle | `gl-seal-press` |
-| 16 | `mark-funnel-flow.svg` | Editorial Mark | `64×64` | 4 descending bars scaling cleanly along X | `gl-funnel-scale` |
-| 17 | `mark-network-triangle.svg` | Editorial Mark | `64×64` | 3-node triangle edge trace + center lock | `gl-graph-trace` |
-| 18 | `sticker-aha-callout.svg` | Editorial Mark | `96×48` | Brass-corner callout ribbon −2° → 0° settle | `gl-sticker-settle` |
-
-**Planned ZIP Bundle Structure (`public/downloads/growth-lab-animation-pack.zip`):**
-```text
-growth-lab-animation-pack/
-├── LICENSE-MIT.txt
-├── README.md
-├── tokens.json
-├── css/
-│   └── growth-lab-keyframes.css   # Includes @media (prefers-reduced-motion: reduce)
-└── svg/
-    ├── pip-welcome.svg ... pip-signoff.svg
-    ├── toolkit-growth-loop.svg ... toolkit-evidence-stamp.svg
-    └── stamp-epistemic-badge.svg ... sticker-aha-callout.svg
-```
+- `animations/` (**12**): `floating-growth-arrow`, `animated-bar-chart`, `animated-line-graph`, `growth-rocket`, `retention-loop`, `conversion-funnel`, `orbiting-data-points`, `animated-checkmark`, `data-particles`, `drafting-rail-pulse`, `funnel-cascade-flow`, `network-signal-edge`
+- `characters/` (**9**): `pip-welcome`, `pip-observing`, `pip-thinking`, `pip-researching`, `pip-pointing`, `pip-experimenting`, `pip-aha`, `pip-celebrating`, `pip-signoff`
+- `icons/` (**6**): `experiment-flask`, `analytics-magnifier`, `floating-lightbulb`, `user-acquisition`, `animated-target`, `cursor-indicator`
+- `illustrations/` (**3**): `research-desk-scene`, `network-effect-map`, `experiment-ab-bench`
+- `stickers/` (**4**): `floating-sticky-note`, `animated-idea-bubble`, `hypothesis-stamp`, `margin-check-badge`
 
 ---
 
-## 7. Easter Eggs Design Specification
+## 7. Implementation Sign-Off Summary (v2.0)
 
-**Strict Professional & Epistemic Rules:**
-1. **Never** hide resume data, contact details, case studies, or certificate verification behind an Easter egg.
-2. **Never** claim fake stats or fake telemetry inside jokes.
-3. Mute/disable all interactive Easter eggs when **Recruiter Mode is ON**.
-4. Zero full-screen overlays, sound effects, or flashing elements.
-
-| # | Trigger | Behavior | Copy / Growth Humor |
-| :--- | :--- | :--- | :--- |
-| 01 | Typing **`aarrr`** anywhere outside an input/textarea | Dismissible dark-forest toast (`max-w-sm`, bottom-left, `44px` close target). | *"Vanity spike detected: Signups +10,000%. Revenue: ₹0. Margin: negative."* + CTA `Inspect Real Guardrails →` (jumps to Playground or Case Study 01). |
-| 02 | **Triple-click Pip** (any rendered pose) | Pip cycles `observing → aha → celebrating` (`900ms`) and displays a tiny inline paper-slip caption. | *"Calibration OK · Primary Nagpur fieldwork still transparently marked n = 0."* |
-| 03 | **Growth Playground extreme state**: dragging `Activation = 100%` **and** `Retention = 100%` | Subtle brass hairline note fades in beneath the funnel bars (does not alter math!). | *"Congrats—zero churn and 100% activation. You've modeled a mythical unicorn. Slide Retention back to earth to test real leverage."* |
-| 04 | **Browser DevTools Console** (`src/main.tsx` startup) | Clean styled monospace specimen card (prints once, zero errors/warnings). | ASCII coordinate mark + *"The Growth Lab — curious how this works? Source: github.com/Om-54 · Animation Pack is MIT-licensed."* |
-
----
-
-## 8. Implementation QA & Accessibility Sign-Off Checklist (for Agent 02 / Agent 03)
-
-- [ ] Hero `<h1>`, supporting line, and CTAs render synchronously at `opacity: 1` (zero LCP regression).
-- [ ] All bar animations (`GrowthPlayground`, LinkedIn reading progress bar) use `transform: scaleX(...)`, not `width`.
-- [ ] Zero `domMax`, `lottie-web`, or third-party illustration imports introduced.
-- [ ] Every Pip and Bento SVG defines explicit `viewBox` + intrinsic container dimensions (CLS = `0.00`).
-- [ ] Every keyboard interactive element retains `2px` focus rings (`#173F35` light / `#D7ED91` dark) and `>= 44×44px` mobile hit targets.
-- [ ] Recruiter Mode disables ambient motion, mutes Easter eggs, and surfaces Resume PDF + Case Study links directly.
-- [ ] Full pass with OS `prefers-reduced-motion: reduce` confirms zero looping motion, instant state updates, and readable resting SVG states.
-
----
-
-## Shipped Implementation Reconciliation (Pass 3 Final)
-
-- **Signature Character (`Pip`):** Shipped across 6 poses at `public/assets/characters/pip-{welcome,observing,aha,pointing,celebrating,signoff}.svg` (`112×112` viewBox) as a minimal geometric desk-lab assistant with forest visor, lime optical lens eyes (subtle CSS blink disabled under `prefers-reduced-motion`), brass side dials, and pose-specific props. Wired via `src/components/growth-pack/PipCharacter.tsx` with the 3-click Easter egg quip.
-- **Custom Growth Animation Pack (28 Original SVGs):** Generated deterministically by `scripts/generate_growth_pack.py` into `public/assets/{animations,stickers,icons,illustrations,characters}/` (9 animations, 4 stickers, 6 icons, 3 illustrations, 6 Pip character poses) and packaged with `README.md` and `LICENSE.md` into `public/assets/growth-lab-animation-pack.zip` (`20,188 bytes`, MIT License).
+- [x] Hero `<h1>`, subtitle, and CTAs paint synchronously at `opacity: 1` on all 3 routes.
+- [x] All bar/progress/ruler motion uses GPU `transform` (`scaleX`/`scaleY`/`translate3d`), `opacity`, `offset-distance`, or `stroke-dashoffset`.
+- [x] Both root and CS01 wrap in `<LazyMotion features={loadMotionFeatures} strict>` exporting `domMax` (`src/utils/motionFeatures.ts`) for shared `layoutId` spring transitions; zero `lottie-web` or restricted 3rd-party packs.
+- [x] `HeroDeskCanvas` wrapper defines explicit `aspect-[660/500]` to reserve layout height on mobile font swap (`CLS = 0`).
+- [x] `RecruiterFastTrack` removes duplicate exit button, keeps `5s → 60s` scannability, pauses ambient motion, and disables Easter eggs.
+- [x] Every shipped SVG passes automated `viewBox`, `<title>`, `@media (prefers-reduced-motion: reduce)`, zero `<script>`, and zero external URL checks.

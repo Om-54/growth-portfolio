@@ -40,23 +40,21 @@ export function AboutSection() {
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x sm:divide-[#DAD4C4] pt-5 border-t border-[#DAD4C4]">
                 {ABOUT_STORY.identityCards.map((card, index) => (
                   <div
                     key={card.title}
-                    className="editorial-card p-4 bg-[#FAF8F2] flex flex-col justify-between"
+                    className={index === 0 ? 'sm:pr-6' : index === ABOUT_STORY.identityCards.length - 1 ? 'sm:pl-6' : 'sm:px-6'}
                   >
-                    <div>
-                      <span className="font-data text-[11px] font-bold text-[#173F35]">
-                        0{index + 1}
-                      </span>
-                      <h3 className="text-[15.5px] font-extrabold text-[#20231F] mt-1">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#565A52]">
-                        {card.detail}
-                      </p>
-                    </div>
+                    <span className="font-data text-[11px] font-bold text-[#173F35]">
+                      0{index + 1}
+                    </span>
+                    <h3 className="text-[15.5px] font-extrabold text-[#20231F] mt-1">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#565A52]">
+                      {card.detail}
+                    </p>
                   </div>
                 ))}
               </div>

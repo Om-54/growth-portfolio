@@ -154,9 +154,11 @@ export function LinkedInCaseStudyPage() {
                   <span className="font-data text-[10.5px] mr-1 opacity-75">{sec.number}</span>
                   <span>{sec.label}</span>
                   {isActive && (
-                    <span
+                    <m.span
+                      layoutId="linkedin-sec-nav"
+                      transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
                       aria-hidden="true"
-                      className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#1D56B8] rounded-t-full transition-opacity duration-150"
+                      className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#1D56B8] rounded-t-full"
                     />
                   )}
                 </a>
@@ -275,11 +277,17 @@ export function LinkedInCaseStudyPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Narrative & Core Thesis */}
               <div className="lg:col-span-7 min-w-0">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[7px] bg-[#E6EEF9] border border-[#1D56B8]/30 font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#1D56B8] mb-4">
+                <div
+                  style={{ viewTransitionName: 'cs-linkedin-badge' }}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[7px] bg-[#E6EEF9] border border-[#1D56B8]/30 font-data text-[11px] font-bold tracking-[0.05em] uppercase text-[#1D56B8] mb-4"
+                >
                   <span>{LINKEDIN_CASE_STUDY_META.statusBadge}</span>
                 </div>
 
-                <h1 className="font-editorial case-display text-[#20231F]">
+                <h1
+                  style={{ viewTransitionName: 'cs-linkedin-title' }}
+                  className="font-editorial case-display text-[#20231F]"
+                >
                   {LINKEDIN_CASE_STUDY_META.title}
                 </h1>
 
@@ -331,6 +339,7 @@ export function LinkedInCaseStudyPage() {
               {/* Right Column: Teardown Snapshot Specimen Card */}
               <aside
                 aria-label="Case study teardown snapshot"
+                style={{ viewTransitionName: 'cs-linkedin-visual' }}
                 className="lg:col-span-5 specimen-card p-5 bg-[#FAF8F2]"
               >
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DAD4C4]">
@@ -413,7 +422,7 @@ export function LinkedInCaseStudyPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-4">
+              <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-0 lg:divide-x lg:divide-[#DAD4C4] pt-4">
                 {[
                   {
                     label: 'Problem',
@@ -440,18 +449,18 @@ export function LinkedInCaseStudyPage() {
                     tone: 'text-[#4A3500]',
                     text: 'Pair 24–48h Activation with Onboarding Completion, Step Abandonment & early feed relevance.',
                   },
-                ].map((cell) => (
+                ].map((cell, idx) => (
                   <div
                     key={cell.label}
-                    className="rounded-[9px] bg-[#F5F2E9] border border-[#DAD4C4] p-3"
+                    className={idx === 0 ? 'lg:pr-4' : idx === 4 ? 'lg:pl-4' : 'lg:px-4'}
                   >
-                    <div className={`font-data text-[10.5px] font-bold uppercase mb-1 ${cell.tone}`}>
+                    <dt className={`font-data text-[10.5px] font-bold uppercase mb-1 ${cell.tone}`}>
                       {cell.label}
-                    </div>
-                    <p className="text-[12.5px] leading-snug text-[#20231F]">{cell.text}</p>
+                    </dt>
+                    <dd className="text-[12.5px] leading-snug text-[#20231F]">{cell.text}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
 
             <div className="rounded-[11px] bg-[#FAF8F2] border border-[#DAD4C4] px-4 py-3 flex items-start gap-2.5 text-[12.5px] text-[#565A52]">
@@ -1453,7 +1462,14 @@ export function LinkedInCaseStudyPage() {
                     <strong className="text-[#20231F]">Sources &amp; Reference:</strong> Converted
                     natively from the original published Notion teardown — preserving 100% of the
                     metric framework, journey steps, and proposed A/B specification without adding
-                    fabricated telemetry.
+                    fabricated telemetry. Spotted a flaw in the hypothesis or guardrails?{' '}
+                    <a
+                      href="mailto:orahangdale675@gmail.com?subject=LinkedIn%20Growth%20Case%20Study%20Feedback"
+                      className="text-[#173F35] font-bold hover:underline"
+                    >
+                      Email feedback
+                    </a>
+                    .
                   </p>
                   <a
                     href={LINKEDIN_CASE_STUDY_META.notionUrl}

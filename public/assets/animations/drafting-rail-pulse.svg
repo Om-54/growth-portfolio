@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 32" role="img" aria-label="Calibrated drafting rail pulse" fill="none">
+  <title>Calibrated drafting rail pulse</title>
+  <style>@keyframes railPulse{0%{transform:translateX(0)}100%{transform:translateX(290px)}} @keyframes ringPing{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.65);opacity:.15}} .rp{animation:railPulse 5.2s ease-in-out infinite alternate} .pg{animation:ringPing 2.2s ease-in-out infinite;transform-origin:34px 16px}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <line x1="20" y1="16" x2="340" y2="16" stroke="#DAD4C4" stroke-width="1.75" stroke-linecap="round"/>
+        <path d="M34 12V20M92 12V20M150 12V20M208 12V20M266 12V20M324 12V20" stroke="#173F35" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="34" cy="16" r="4.5" fill="#173F35"/>
+        <circle cx="92" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="150" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="208" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="266" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="324" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <g class="rp"><circle class="pg" cx="34" cy="16" r="7" fill="#D7ED91"/><circle cx="34" cy="16" r="4.5" fill="#D7ED91" stroke="#173F35" stroke-width="1.75"/></g>
+</svg>

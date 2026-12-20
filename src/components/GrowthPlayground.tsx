@@ -9,17 +9,37 @@ import {
   computeFunnelMetrics,
   type PlaygroundInputs,
 } from '../utils/playgroundMath';
-import { LightbulbPrinciple } from './growth-pack/GrowthPackWidgets';
+import { useRecruiterMode } from '../utils/recruiterMode';
+import { LightbulbPrinciple, useOffscreenPause } from './growth-pack/GrowthPackWidgets';
 import { PipCharacter } from './growth-pack/PipCharacter';
-import { AnimatedNumber, EDITORIAL_EASE, SectionReveal } from './MotionPrimitives';
+import {
+  AnimatedNumber,
+  DELTA_POP_SPRING,
+  DIAL_SPRING,
+  EDITORIAL_EASE,
+  SectionReveal,
+  TACTILE_SPRING,
+} from './MotionPrimitives';
 import { assetUrl } from '../utils/routes';
 
 const formatInt = (v: number) => Math.round(v).toLocaleString('en-US');
 const formatPct1 = (v: number) => `${v.toFixed(1)}%`;
 const formatPct2 = (v: number) => `${v.toFixed(2)}%`;
 
+function formatSignedDeltaPct(live: number, base: number): { label: string; tone: 'pos' | 'neg' | 'flat' } {
+  if (base <= 0) return { label: '—', tone: 'flat' };
+  const pct = ((live - base) / base) * 100;
+  if (Math.abs(pct) < 0.05) return { label: 'Baseline', tone: 'flat' };
+  return {
+    label: `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`,
+    tone: pct > 0 ? 'pos' : 'neg',
+  };
+}
+
 export function GrowthPlayground() {
   const reduced = useReducedMotion();
+  const { recruiterMode } = useRecruiterMode();
+  const { ref: sectionRef, inView } = useOffscreenPause<HTMLElement>();
   const [inputs, setInputs] = useState<PlaygroundInputs>(DEFAULT_PLAYGROUND_INPUTS);
   const [activePresetId, setActivePresetId] = useState<'leaky' | 'balanced' | 'strong' | 'custom'>(
     'balanced',
@@ -27,11 +47,12 @@ export function GrowthPlayground() {
   const [mathOpen, setMathOpen] = useState(false);
   const [loopCycles, setLoopCycles] = useState<1 | 2>(1);
   const [interactionCount, setInteractionCount] = useState(0);
+  const [resetSpin, setResetSpin] = useState(0);
 
+  const baselineMetrics = useMemo(() => computeFunnelMetrics(DEFAULT_PLAYGROUND_INPUTS), []);
   const metrics = useMemo(() => computeFunnelMetrics(inputs), [inputs]);
   const sensitivity = useMemo(() => computeBottleneckSensitivity(inputs), [inputs]);
 
-  // Transparent 2-cycle compounding comparison (does not mutate baseline 1-cycle metrics)
   const twoCycleComparison = useMemo(() => {
     const a = inputs.activationPct / 100;
     const kRef = inputs.referralPct / 100;
@@ -46,14 +67,20 @@ export function GrowthPlayground() {
     };
   }, [inputs.activationPct, inputs.monthlyVisitors, inputs.referralPct, metrics.referralVisitors, metrics.totalActivated]);
 
-  const pipCelebrating = interactionCount >= 3;
+  const activePreset = PLAYGROUND_PRESETS.find((p) => p.id === activePresetId);
+  const pipPose = interactionCount >= 3 ? 'celebrating' : interactionCount >= 1 ? 'experimenting' : 'observing';
+  const animateAmbient = inView && !reduced && !recruiterMode;
 
-  const applyPreset = (id: 'leaky' | 'balanced' | 'strong') => {
+  const applyPreset = (id: 'leaky' | 'balanced' | 'strong', isReset = false) => {
     const preset = PLAYGROUND_PRESETS.find((p) => p.id === id);
     if (!preset) return;
     setInputs(preset.inputs);
     setActivePresetId(id);
-    setInteractionCount((c) => c + 1);
+    if (isReset) {
+      setResetSpin((s) => s + 1);
+    } else {
+      setInteractionCount((c) => c + 1);
+    }
   };
 
   const updateField = <K extends keyof PlaygroundInputs>(key: K, value: number) => {
@@ -62,12 +89,16 @@ export function GrowthPlayground() {
     setInteractionCount((c) => c + 1);
   };
 
+  const maxReachScale = Math.max(1, metrics.totalReach, baselineMetrics.totalReach);
+
   const funnelBars = [
     {
       id: 'visitors',
       label: 'Base Monthly Visitors',
       value: inputs.monthlyVisitors,
-      pctOfReach: (inputs.monthlyVisitors / Math.max(1, metrics.totalReach)) * 100,
+      baseVal: DEFAULT_PLAYGROUND_INPUTS.monthlyVisitors,
+      liveScale: inputs.monthlyVisitors / maxReachScale,
+      baseScale: DEFAULT_PLAYGROUND_INPUTS.monthlyVisitors / maxReachScale,
       fill: '#C9D6CE',
       note: 'Organic + direct entry',
     },
@@ -75,7 +106,9 @@ export function GrowthPlayground() {
       id: 'referral',
       label: '+ Referral Visitors (1-Cycle)',
       value: metrics.referralVisitors,
-      pctOfReach: (metrics.referralVisitors / Math.max(1, metrics.totalReach)) * 100,
+      baseVal: baselineMetrics.referralVisitors,
+      liveScale: metrics.referralVisitors / maxReachScale,
+      baseScale: baselineMetrics.referralVisitors / maxReachScale,
       fill: '#D7ED91',
       note: `${inputs.referralPct.toFixed(1)}% of direct activated`,
     },
@@ -83,7 +116,9 @@ export function GrowthPlayground() {
       id: 'activated',
       label: 'Total Activated Users',
       value: metrics.totalActivated,
-      pctOfReach: (metrics.totalActivated / Math.max(1, metrics.totalReach)) * 100,
+      baseVal: baselineMetrics.totalActivated,
+      liveScale: metrics.totalActivated / maxReachScale,
+      baseScale: baselineMetrics.totalActivated / maxReachScale,
       fill: '#8CE0B4',
       note: `${inputs.activationPct}% reaching first value`,
     },
@@ -91,7 +126,9 @@ export function GrowthPlayground() {
       id: 'retained',
       label: 'M1 Retained Cohort',
       value: metrics.retainedM1,
-      pctOfReach: (metrics.retainedM1 / Math.max(1, metrics.totalReach)) * 100,
+      baseVal: baselineMetrics.retainedM1,
+      liveScale: metrics.retainedM1 / maxReachScale,
+      baseScale: baselineMetrics.retainedM1 / maxReachScale,
       fill: '#F5D66E',
       note: `${inputs.retentionPct}% of activated returning`,
     },
@@ -99,9 +136,46 @@ export function GrowthPlayground() {
       id: 'paid',
       label: 'Projected Paid Users',
       value: metrics.paidCustomers,
-      pctOfReach: (metrics.paidCustomers / Math.max(1, metrics.totalReach)) * 100,
+      baseVal: baselineMetrics.paidCustomers,
+      liveScale: metrics.paidCustomers / maxReachScale,
+      baseScale: baselineMetrics.paidCustomers / maxReachScale,
       fill: '#F1A58C',
       note: `${inputs.conversionPct.toFixed(1)}% paid conversion`,
+    },
+  ];
+
+  const kpiItems = [
+    {
+      id: 'reach',
+      label: 'Effective Reach',
+      value: metrics.totalReach,
+      base: baselineMetrics.totalReach,
+      fmt: formatInt,
+      color: 'text-[#F5F2E9]',
+    },
+    {
+      id: 'act',
+      label: 'Activated Users',
+      value: metrics.totalActivated,
+      base: baselineMetrics.totalActivated,
+      fmt: formatInt,
+      color: 'text-[#8CE0B4]',
+    },
+    {
+      id: 'ret',
+      label: 'M1 Retained',
+      value: metrics.retainedM1,
+      base: baselineMetrics.retainedM1,
+      fmt: formatInt,
+      color: 'text-[#F5D66E]',
+    },
+    {
+      id: 'paid',
+      label: 'Projected Paid',
+      value: metrics.paidCustomers,
+      base: baselineMetrics.paidCustomers,
+      fmt: formatInt,
+      color: 'text-[#D7ED91]',
     },
   ];
 
@@ -113,6 +187,7 @@ export function GrowthPlayground() {
     max: number;
     step: number;
     display: string;
+    formatter: (v: number) => string;
   }> = [
     {
       key: 'monthlyVisitors',
@@ -120,6 +195,7 @@ export function GrowthPlayground() {
       helper: 'Top-of-funnel monthly visits entering the product.',
       ...PLAYGROUND_BOUNDS.monthlyVisitors,
       display: formatInt(inputs.monthlyVisitors),
+      formatter: formatInt,
     },
     {
       key: 'activationPct',
@@ -127,6 +203,7 @@ export function GrowthPlayground() {
       helper: '% of visitors reaching first meaningful value.',
       ...PLAYGROUND_BOUNDS.activationPct,
       display: `${inputs.activationPct}%`,
+      formatter: (v) => `${v}%`,
     },
     {
       key: 'retentionPct',
@@ -134,6 +211,7 @@ export function GrowthPlayground() {
       helper: '% of activated users returning at Month 1.',
       ...PLAYGROUND_BOUNDS.retentionPct,
       display: `${inputs.retentionPct}%`,
+      formatter: (v) => `${v}%`,
     },
     {
       key: 'referralPct',
@@ -141,6 +219,7 @@ export function GrowthPlayground() {
       helper: '% of activated users bringing a new visitor.',
       ...PLAYGROUND_BOUNDS.referralPct,
       display: `${inputs.referralPct.toFixed(1)}%`,
+      formatter: (v) => `${v.toFixed(1)}%`,
     },
     {
       key: 'conversionPct',
@@ -148,16 +227,27 @@ export function GrowthPlayground() {
       helper: '% of activated users converting to a paid tier.',
       ...PLAYGROUND_BOUNDS.conversionPct,
       display: `${inputs.conversionPct.toFixed(1)}%`,
+      formatter: (v) => `${v.toFixed(1)}%`,
     },
   ];
 
+  // Dynamic band scaleY values clamped for readable schematic funnel shape
+  const bandActScale = Math.max(0.35, Math.min(0.92, inputs.activationPct / 70));
+  const bandRetScale = Math.max(0.26, Math.min(0.75, (inputs.activationPct / 80) * (inputs.retentionPct / 65)));
+  const bandPaidScale = Math.max(0.2, Math.min(0.55, (inputs.conversionPct / 15) * 0.8 + 0.14));
+
   return (
-    <section id="playground" className="scroll-mt-24 py-14 sm:py-18 border-b border-[#DAD4C4]">
+    <section
+      ref={sectionRef}
+      data-in-view={inView ? 'true' : 'false'}
+      id="playground"
+      className="scroll-mt-24 py-14 sm:py-18 border-b border-[#DAD4C4]"
+    >
       <div className="lab-container px-4 sm:px-6 lg:px-10">
         <SectionReveal>
-          <div className="dark-surface rounded-[20px] bg-[#173F35] text-[#F5F2E9] border-[1.5px] border-[#20231F] lab-grid-dark p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0_rgba(32,35,31,0.14)]">
+          <div className="dark-surface rounded-[18px] bg-[#173F35] text-[#F5F2E9] border-[1.5px] border-[#20231F] lab-grid-dark p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0_rgba(32,35,31,0.14)]">
             {/* Header & Hypothetical Disclaimer */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#F5F2E9]/15">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#F5F2E9]/15">
               <div>
                 <div className="inline-flex items-center gap-2 font-data text-[11px] font-bold tracking-[0.06em] uppercase text-[#D7ED91] mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#D7ED91]" aria-hidden="true" />
@@ -172,62 +262,113 @@ export function GrowthPlayground() {
                 <LightbulbPrinciple principle="goodhart" tone="dark" />
                 <button
                   type="button"
-                  onClick={() => applyPreset('balanced')}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[8px] border border-[#F5F2E9]/25 bg-[#112F27] text-[12px] font-bold text-[#F5F2E9] hover:border-[#D7ED91] cursor-pointer"
+                  onClick={() => applyPreset('balanced', true)}
+                  className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-[8px] border border-[#F5F2E9]/25 bg-[#112F27] text-[12px] font-bold text-[#F5F2E9] hover:border-[#D7ED91] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#D7ED91]" aria-hidden="true" />
+                  <RotateCcw
+                    className="w-3.5 h-3.5 text-[#D7ED91] transition-transform duration-300"
+                    style={{ transform: `rotate(${-resetSpin * 180}deg)` }}
+                    aria-hidden="true"
+                  />
                   <span>Reset Baseline</span>
                 </button>
               </div>
             </div>
 
-            {/* Mandatory Hypothetical Banner */}
-            <div className="mt-5 rounded-[10px] bg-[#112F27] border border-[#F5D66E]/45 px-4 py-3 flex items-start gap-3">
+            {/* Mandatory Hypothetical Hairline Banner */}
+            <div className="mt-4 py-2.5 border-b border-[#F5D66E]/35 flex items-start gap-2.5">
               <Info className="w-4 h-4 text-[#F5D66E] shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="font-data text-[11.5px] sm:text-[12px] leading-relaxed text-[#F5D66E]">
-                HYPOTHETICAL MODEL — Uses synthetic inputs to illustrate how activation, retention,
-                referrals, and conversion interact across a product funnel. Not derived from
-                proprietary company data.
+              <p className="font-data text-[11.5px] leading-relaxed text-[#F5D66E]">
+                HYPOTHETICAL MODEL — Synthetic inputs demonstrating how activation, retention,
+                referrals, and conversion compound. Compare your experiment against the locked{' '}
+                <strong>Balanced Baseline</strong> tick marks below.
               </p>
             </div>
 
-            {/* Quick Scenario Presets */}
-            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
-              <span className="font-data text-[11px] uppercase tracking-[0.05em] text-[#C9D6CE] sm:mr-1">
-                Presets:
-              </span>
-              <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
-                {PLAYGROUND_PRESETS.map((preset) => {
-                  const isActive = activePresetId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => applyPreset(preset.id)}
-                      aria-pressed={isActive}
-                      className={`min-h-[44px] px-3.5 py-2 rounded-[9px] border text-[12.5px] font-bold text-left sm:text-center transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#D7ED91] text-[#20231F] border-[#D7ED91]'
-                          : 'bg-[#112F27] text-[#F5F2E9] border-[#F5F2E9]/20 hover:border-[#D7ED91]/70'
-                      }`}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
+            {/* Quick Scenario Presets with sliding layoutId pill + rendered preset.description */}
+            <div className="mt-5 space-y-2.5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+                <span className="font-data text-[11px] uppercase tracking-[0.05em] text-[#C9D6CE] sm:mr-1">
+                  Scenarios:
+                </span>
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-1.5 p-1 rounded-[10px] bg-[#112F27] border border-[#F5F2E9]/15">
+                  {PLAYGROUND_PRESETS.map((preset) => {
+                    const isActive = activePresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => applyPreset(preset.id)}
+                        aria-pressed={isActive}
+                        className={`relative min-h-[40px] px-3.5 py-2 rounded-[7px] text-[12.5px] font-bold text-left sm:text-center transition-colors cursor-pointer ${
+                          isActive ? 'text-[#20231F]' : 'text-[#F5F2E9] hover:text-[#D7ED91]'
+                        }`}
+                      >
+                        {isActive && (
+                          <m.span
+                            layoutId="playground-preset-pill"
+                            transition={reduced || recruiterMode ? { duration: 0 } : TACTILE_SPRING}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-[7px] bg-[#D7ED91]"
+                          />
+                        )}
+                        <span className="relative z-10">{preset.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+              <p className="font-data text-[11.5px] text-[#C9D6CE]">
+                {activePreset
+                  ? `${activePreset.shortLabel}: ${activePreset.description}`
+                  : 'Custom Experiment: Compare your live assumptions against Balanced Baseline (25k visits, 35% act., 28% M1 ret., 8% ref., 4% conv. → 360 paid / 2,519 retained).'}
+              </p>
             </div>
 
-            {/* Main Interactive Split */}
-            <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Open Dark-Grid KPI Readout Strip (replaces 4 nested boxes) */}
+            <div className="mt-6 py-4 border-y border-[#F5F2E9]/15 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-[#F5F2E9]/15">
+              {kpiItems.map((kpi, idx) => {
+                const delta = formatSignedDeltaPct(kpi.value, kpi.base);
+                return (
+                  <div key={kpi.id} className={idx > 0 ? 'lg:pl-6' : 'lg:pr-6'}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-data text-[10.5px] uppercase tracking-[0.05em] text-[#C9D6CE]">
+                        {kpi.label}
+                      </span>
+                      <m.span
+                        key={`${kpi.id}-${delta.label}`}
+                        initial={reduced ? false : { scale: 0.88, opacity: 0.7 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={DELTA_POP_SPRING}
+                        className={`font-data text-[10.5px] font-bold tabular-nums ${
+                          delta.tone === 'pos'
+                            ? 'text-[#D7ED91]'
+                            : delta.tone === 'neg'
+                            ? 'text-[#F1A58C]'
+                            : 'text-[#C9D6CE]/70'
+                        }`}
+                      >
+                        {delta.label}
+                      </m.span>
+                    </div>
+                    <div className={`font-data text-[24px] sm:text-[28px] font-bold tabular-nums mt-1 ${kpi.color}`}>
+                      <AnimatedNumber value={kpi.value} formatter={kpi.fmt} durationMs={180} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Main Interactive Split (flattened — single surface separation) */}
+            <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Panel: 5 Exact Sliders */}
-              <div className="lg:col-span-5 rounded-[14px] bg-[#112F27]/90 border border-[#F5F2E9]/15 p-4 sm:p-5 space-y-5">
-                <div className="flex items-center justify-between border-b border-[#F5F2E9]/12 pb-2.5">
+              <div className="lg:col-span-5 lg:border-r lg:border-[#F5F2E9]/15 lg:pr-8 space-y-5">
+                <div className="flex items-center justify-between border-b border-[#F5F2E9]/15 pb-2.5">
                   <span className="font-data text-[11px] font-bold uppercase tracking-[0.05em] text-[#D7ED91]">
                     Funnel Parameters
                   </span>
                   <span className="font-data text-[11px] text-[#C9D6CE]">
-                    {activePresetId === 'custom' ? 'Custom Values' : 'Preset Active'}
+                    {activePresetId === 'custom' ? 'Experiment Modified' : 'Preset Active'}
                   </span>
                 </div>
 
@@ -259,71 +400,53 @@ export function GrowthPlayground() {
                       />
                       <div className="flex items-center justify-between text-[11px] text-[#C9D6CE]">
                         <span>{cfg.helper}</span>
+                        <span className="font-data tabular-nums ml-2 shrink-0 opacity-80">
+                          {cfg.formatter(DEFAULT_PLAYGROUND_INPUTS[cfg.key])} base
+                        </span>
                       </div>
                     </div>
                   );
                 })}
-              </div>
 
-              {/* Right Panel: Live KPIs + Funnel Waterfall + Bottleneck Sensitivity */}
-              <div className="lg:col-span-7 space-y-5">
-                {/* 4 Top KPI Telemetry Tiles */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="rounded-[12px] bg-[#112F27] border border-[#F5F2E9]/15 p-3.5">
-                    <div className="font-data text-[11px] text-[#C9D6CE]">Effective Reach</div>
-                    <div className="font-data text-[22px] sm:text-[24px] font-bold text-[#F5F2E9] mt-1 tabular-nums">
-                      <AnimatedNumber value={metrics.totalReach} formatter={formatInt} />
-                    </div>
-                    <div className="font-data text-[11px] text-[#D7ED91] mt-1 tabular-nums">
-                      +{formatInt(metrics.referralVisitors)} referrals
-                    </div>
-                  </div>
-
-                  <div className="rounded-[12px] bg-[#112F27] border border-[#F5F2E9]/15 p-3.5">
-                    <div className="font-data text-[11px] text-[#C9D6CE]">Activated Users</div>
-                    <div className="font-data text-[22px] sm:text-[24px] font-bold text-[#F5F2E9] mt-1 tabular-nums">
-                      <AnimatedNumber value={metrics.totalActivated} formatter={formatInt} />
-                    </div>
-                    <div className="font-data text-[11px] text-[#C9D6CE] mt-1 tabular-nums">
-                      Direct: {formatInt(metrics.directActivated)}
-                    </div>
-                  </div>
-
-                  <div className="rounded-[12px] bg-[#112F27] border border-[#F5F2E9]/15 p-3.5">
-                    <div className="font-data text-[11px] text-[#C9D6CE]">M1 Retained</div>
-                    <div className="font-data text-[22px] sm:text-[24px] font-bold text-[#F5D66E] mt-1 tabular-nums">
-                      <AnimatedNumber value={metrics.retainedM1} formatter={formatInt} />
-                    </div>
-                    <div className="font-data text-[11px] text-[#C9D6CE] mt-1 tabular-nums">
-                      {inputs.retentionPct}% of activated
-                    </div>
-                  </div>
-
-                  <div className="rounded-[12px] bg-[#112F27] border border-[#D7ED91]/35 p-3.5">
-                    <div className="font-data text-[11px] text-[#D7ED91]">Projected Paid</div>
-                    <div className="font-data text-[22px] sm:text-[24px] font-bold text-[#D7ED91] mt-1 tabular-nums">
-                      <AnimatedNumber value={metrics.paidCustomers} formatter={formatInt} />
-                    </div>
-                    <div className="font-data text-[11px] text-[#F1A58C] mt-1 tabular-nums">
-                      <AnimatedNumber
-                        value={metrics.netVisitorToPaidPct}
-                        formatter={(v) => `${formatPct2(v)} net`}
-                      />
-                    </div>
+                {/* Context-Aware Pip Assistant */}
+                <div className="pt-4 border-t border-[#F5F2E9]/15 flex items-center gap-3">
+                  <PipCharacter
+                    pose={pipPose}
+                    size={46}
+                    bubbleSide="right"
+                    inView={inView}
+                  />
+                  <div className="font-data text-[11px] leading-snug text-[#C9D6CE]">
+                    {interactionCount >= 3 ? (
+                      <span className="text-[#D7ED91]">
+                        Hypothesis locked. Now check if contribution margin survives compute!
+                      </span>
+                    ) : interactionCount >= 1 ? (
+                      <span>
+                        Experiment active ({interactionCount}/3 tweaks). Watch ghost ticks for
+                        baseline delta.
+                      </span>
+                    ) : (
+                      <span>Drag any slider to test how upstream activation shifts the loop.</span>
+                    )}
                   </div>
                 </div>
+              </div>
 
-                {/* Live Funnel Waterfall + Referral Loop Feedback */}
-                <div className="rounded-[14px] bg-[#112F27]/90 border border-[#F5F2E9]/15 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              {/* Right Panel: Animated Schematic Funnel + Dual Baseline/Live Bars + Sensitivity Ledger */}
+              <div className="lg:col-span-7 space-y-6">
+                {/* Dynamic GPU-Scaled Cascading Funnel Schematic */}
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="font-data text-[11px] font-bold uppercase tracking-[0.05em] text-[#D7ED91]">
-                      {loopCycles === 1 ? '1-Cycle Funnel & Referral' : '2-Cycle Compounding Comparison'}
+                      {loopCycles === 1 ? '1-Cycle Funnel & Baseline Tick' : '2-Cycle Compounding Comparison'}
                     </span>
-                    <div className="flex flex-wrap items-center gap-2">
+
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <div
                         role="group"
                         aria-label="Toggle referral compounding cycles"
-                        className="inline-flex rounded-[7px] border border-[#F5F2E9]/20 bg-[#173F35] p-0.5 gap-0.5"
+                        className="inline-flex rounded-[7px] border border-[#F5F2E9]/20 bg-[#112F27] p-0.5 gap-0.5"
                       >
                         {([1, 2] as const).map((cycle) => {
                           const active = loopCycles === cycle;
@@ -333,13 +456,21 @@ export function GrowthPlayground() {
                               type="button"
                               onClick={() => setLoopCycles(cycle)}
                               aria-pressed={active}
-                              className={`min-h-[28px] px-2.5 rounded-[5px] font-data text-[10.5px] font-bold cursor-pointer transition-colors ${
-                                active
-                                  ? 'bg-[#D7ED91] text-[#20231F]'
-                                  : 'text-[#C9D6CE] hover:text-[#F5F2E9]'
+                              className={`relative min-h-[30px] px-2.5 rounded-[5px] font-data text-[10.5px] font-bold cursor-pointer transition-colors ${
+                                active ? 'text-[#20231F]' : 'text-[#C9D6CE] hover:text-[#F5F2E9]'
                               }`}
                             >
-                              {cycle}-Cycle{cycle === 2 ? ' Loop' : ''}
+                              {active && (
+                                <m.span
+                                  layoutId="playground-cycle-thumb"
+                                  transition={reduced || recruiterMode ? { duration: 0 } : TACTILE_SPRING}
+                                  aria-hidden="true"
+                                  className="absolute inset-0 rounded-[5px] bg-[#D7ED91]"
+                                />
+                              )}
+                              <span className="relative z-10">
+                                {cycle}-Cycle{cycle === 2 ? ' Loop' : ''}
+                              </span>
                             </button>
                           );
                         })}
@@ -355,25 +486,98 @@ export function GrowthPlayground() {
                     </div>
                   </div>
 
-                  <div className="space-y-3">
+                  {/* Proportional GPU Funnel Shape with subtle moving flow dots */}
+                  <div className="relative mb-4 h-16 grid grid-cols-4 gap-1.5 items-center overflow-hidden" aria-hidden="true">
+                    {animateAmbient && (
+                      <svg
+                        viewBox="0 0 400 64"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 w-full h-full pointer-events-none z-20"
+                      >
+                        <circle
+                          cx="12"
+                          cy="20"
+                          r="2.4"
+                          fill="#D7ED91"
+                          className="ambient-anim gl-funnel-dot"
+                          style={{ '--fx': '372px', '--fy': '12px', animationDelay: '0s' } as React.CSSProperties}
+                        />
+                        <circle
+                          cx="12"
+                          cy="44"
+                          r="2.2"
+                          fill="#F5D66E"
+                          className="ambient-anim gl-funnel-dot"
+                          style={{ '--fx': '276px', '--fy': '-12px', animationDelay: '1.15s' } as React.CSSProperties}
+                        />
+                        <circle
+                          cx="12"
+                          cy="32"
+                          r="2"
+                          fill="#FAF8F2"
+                          className="ambient-anim gl-funnel-dot"
+                          style={{ '--fx': '372px', '--fy': '0px', animationDelay: '2.25s' } as React.CSSProperties}
+                        />
+                      </svg>
+                    )}
+                    {[
+                      { label: 'REACH', scaleY: 1, bg: 'bg-[#C9D6CE]/35 border-[#C9D6CE]/60' },
+                      { label: 'ACTIVATE', scaleY: bandActScale, bg: 'bg-[#8CE0B4]/35 border-[#8CE0B4]/70' },
+                      { label: 'RETAIN', scaleY: bandRetScale, bg: 'bg-[#F5D66E]/35 border-[#F5D66E]/70' },
+                      { label: 'PAID', scaleY: bandPaidScale, bg: 'bg-[#F1A58C]/40 border-[#F1A58C]/80' },
+                    ].map((band) => (
+                      <div key={band.label} className="relative h-full flex items-center justify-center">
+                        <m.div
+                          className={`absolute inset-x-0 h-full rounded-[5px] border ${band.bg} origin-center`}
+                          animate={{ scaleY: band.scaleY }}
+                          transition={reduced ? { duration: 0 } : DIAL_SPRING}
+                        />
+                        <span className="relative z-10 font-data text-[9.5px] font-bold tracking-[0.05em] text-[#F5F2E9]">
+                          {band.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Dual Baseline vs. Experiment Bars */}
+                  <div className="space-y-3.5">
                     {funnelBars.map((bar) => {
-                      const scaleVal = Math.max(0.02, Math.min(1, bar.pctOfReach / 100));
+                      const liveScale = Math.max(0.02, Math.min(1, bar.liveScale));
+                      const baseTickPct = Math.max(2, Math.min(99, bar.baseScale * 100));
+                      const delta = formatSignedDeltaPct(bar.value, bar.baseVal);
                       return (
                         <div key={bar.id} className="space-y-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-2 text-[12px]">
                             <span className="font-semibold text-[#F5F2E9]">{bar.label}</span>
                             <span className="font-data text-[#C9D6CE] tabular-nums">
-                              <strong className="text-[#F5F2E9]">{formatInt(bar.value)}</strong> ·{' '}
-                              {bar.note}
+                              <strong className="text-[#F5F2E9]">{formatInt(bar.value)}</strong>{' '}
+                              {delta.tone !== 'flat' && (
+                                <span className={delta.tone === 'pos' ? 'text-[#D7ED91]' : 'text-[#F1A58C]'}>
+                                  ({delta.label})
+                                </span>
+                              )}{' '}
+                              · {bar.note}
                             </span>
                           </div>
-                          <div className="h-2.5 w-full rounded-full bg-[#173F35] border border-[#F5F2E9]/10 overflow-hidden">
+                          <div className="relative h-3 w-full rounded-full bg-[#112F27] border border-[#F5F2E9]/12 overflow-hidden">
+                            {/* Ghost Baseline Layer */}
                             <div
-                              className="h-full w-full rounded-full origin-left transition-transform duration-300 ease-out will-change-transform"
-                              style={{
-                                transform: `scaleX(${scaleVal.toFixed(4)})`,
-                                backgroundColor: bar.fill,
-                              }}
+                              className="absolute inset-y-0 left-0 w-full bg-[#F5F2E9]/14 origin-left"
+                              style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, bar.baseScale)).toFixed(4)})` }}
+                            />
+                            {/* Live Experimental Layer */}
+                            <m.div
+                              className="relative h-full w-full rounded-full origin-left"
+                              animate={{ scaleX: liveScale }}
+                              transition={reduced ? { duration: 0 } : DIAL_SPRING}
+                              style={{ backgroundColor: bar.fill }}
+                            />
+                            {/* Baseline Reference Tick */}
+                            <span
+                              aria-hidden="true"
+                              className="absolute top-0 bottom-0 w-[2px] bg-[#F5F2E9]/85 z-10 pointer-events-none"
+                              style={{ left: `${baseTickPct.toFixed(1)}%` }}
+                              title={`Balanced baseline: ${formatInt(bar.baseVal)}`}
                             />
                           </div>
                         </div>
@@ -382,127 +586,81 @@ export function GrowthPlayground() {
                   </div>
 
                   {loopCycles === 2 && (
-                    <div className="mt-4 rounded-[9px] bg-[#173F35] border border-[#D7ED91]/40 px-3.5 py-2.5 font-data text-[11px] leading-relaxed text-[#C9D6CE]">
-                      <strong className="text-[#D7ED91]">Cycle-2 Echo (transparent math):</strong>{' '}
+                    <div className="mt-4 pt-3 border-t border-[#D7ED91]/35 font-data text-[11px] leading-relaxed text-[#C9D6CE]">
+                      <strong className="text-[#D7ED91]">Cycle-2 Echo (bars show 1-cycle base):</strong>{' '}
                       +{formatInt(twoCycleComparison.refCycle2)} extra referral visits →{' '}
                       <strong className="text-[#F5F2E9]">
                         {formatInt(twoCycleComparison.totalReach2)}
                       </strong>{' '}
                       total reach (+{formatInt(twoCycleComparison.extraActivated)} extra activated
-                      users vs. 1-cycle view). Formula: <code>ref₂ = ref₁ × a × k_ref</code>.
+                      users). <em>Why compare cycles?</em> Small activation lifts compound twice because
+                      referred visitors must also activate before referring again. Formula:{' '}
+                      <code>ref₂ = ref₁ × a × k_ref</code>.
                     </div>
                   )}
-
-                  {/* Compact SVG Loop Return Indicator + Pip Assistant */}
-                  <div className="mt-4 pt-3.5 border-t border-[#F5F2E9]/12 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 text-[12px] text-[#C9D6CE]">
-                      <svg
-                        viewBox="0 0 38 24"
-                        className="w-9 h-6 shrink-0"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 18 C 4 6, 30 6, 32 14"
-                          stroke="#D7ED91"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M28 13 L 33 17 L 35 11"
-                          stroke="#D7ED91"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>
-                        <strong className="text-[#D7ED91]">
-                          +{formatInt(metrics.referralVisitors)}
-                        </strong>{' '}
-                        referral visitors feed back into total monthly reach ({formatInt(metrics.totalReach)}).
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 rounded-[9px] bg-[#173F35] border border-[#F5F2E9]/15 px-2.5 py-1.5">
-                      <PipCharacter
-                        pose={pipCelebrating ? 'celebrating' : 'observing'}
-                        size={38}
-                        bubbleSide="left"
-                      />
-                      <span className="font-data text-[10.5px] leading-snug text-[#F5F2E9] max-w-[200px]">
-                        {pipCelebrating
-                          ? 'Hypothesis locked. Now check if contribution margin survives compute!'
-                          : `Tweaks: ${interactionCount}/3 — drag sliders to test leverage.`}
-                      </span>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Marginal Bottleneck Sensitivity Engine (+5 pp) */}
-                <div className="rounded-[14px] bg-[#112F27] border border-[#D7ED91]/40 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                {/* Marginal Bottleneck Sensitivity — Flattened Tabular Hairline Ledger */}
+                <div className="pt-5 border-t border-[#F5F2E9]/15">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <span className="font-data text-[11px] font-bold uppercase tracking-[0.05em] text-[#D7ED91]">
                       Marginal Bottleneck Sensitivity (+5 pp Single-Lever Test)
                     </span>
-                    <span className="font-data text-[11px] px-2 py-0.5 rounded bg-[#D7ED91] text-[#20231F] font-bold">
-                      Diagnostic Live
+                    <span className="font-data text-[10.5px] text-[#F5D66E]">
+                      Net Paid / Visit: {formatPct2(metrics.netVisitorToPaidPct)}
                     </span>
                   </div>
 
-                  <p className="text-[13px] leading-relaxed text-[#F5F2E9] mb-4">
+                  <p className="text-[13px] leading-relaxed text-[#F5F2E9] mb-3">
                     {sensitivity.activationVsReferralNote}
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="divide-y divide-[#F5F2E9]/12 border-y border-[#F5F2E9]/12">
                     {sensitivity.levers.map((lev) => {
-                      const isTopUpstream =
+                      const isWinner =
                         lev.lever === sensitivity.topPaidLever.lever ||
                         lev.lever === sensitivity.topRetainedLever.lever;
                       return (
                         <div
                           key={lev.lever}
-                          className={`rounded-[10px] p-3 border ${
-                            isTopUpstream
-                              ? 'bg-[#173F35] border-[#D7ED91]'
-                              : 'bg-[#173F35]/55 border-[#F5F2E9]/15'
+                          className={`py-2.5 px-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] ${
+                            isWinner ? 'border-l-2 border-[#D7ED91] bg-[#112F27]/60' : 'border-l-2 border-transparent'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-data text-[11.5px] font-bold text-[#F5F2E9]">
-                              {lev.label}
-                            </span>
-                            <span className="font-data text-[11px] text-[#C9D6CE] tabular-nums">
+                          <div className="font-data font-bold text-[#F5F2E9] flex items-center gap-2.5">
+                            <span>{lev.label}</span>
+                            <span className="text-[11px] font-normal text-[#C9D6CE] tabular-nums">
                               {lev.fromPct}% → {lev.toPct}%
                             </span>
                           </div>
-                          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-data text-[11.5px] tabular-nums">
+                          <div className="flex items-center gap-4 font-data text-[11.5px] tabular-nums">
                             <span className="text-[#C9D6CE]">
-                              Paid lift:{' '}
-                              <strong className="text-[#D7ED91]">
-                                +{formatPct1(lev.paidDeltaPct)}
-                              </strong>
+                              Paid: <strong className="text-[#D7ED91]">+{formatPct1(lev.paidDeltaPct)}</strong>
                             </span>
                             <span className="text-[#C9D6CE]">
-                              M1 Ret lift:{' '}
-                              <strong className="text-[#F5D66E]">
-                                +{formatPct1(lev.retainedDeltaPct)}
-                              </strong>
+                              M1 Ret: <strong className="text-[#F5D66E]">+{formatPct1(lev.retainedDeltaPct)}</strong>
                             </span>
                           </div>
                         </div>
                       );
                     })}
                   </div>
+
+                  <p className="mt-2.5 font-data text-[10.5px] leading-relaxed text-[#C9D6CE]">
+                    <strong className="text-[#F5D66E]">Reading note:</strong> +5 pp tests equal
+                    absolute jumps—not equal real-world effort. Lifting Paid Conv. from 4% → 9% is
+                    a +125% relative leap (rare), whereas Activation 35% → 40% (+14.3% relative)
+                    compounds across retention, referrals, and paid users simultaneously.
+                  </p>
                 </div>
 
                 {/* Collapsible Plain-English Math Drawer */}
-                <div className="rounded-[12px] bg-[#112F27]/80 border border-[#F5F2E9]/15">
+                <div className="border-t border-[#F5F2E9]/15 pt-2">
                   <button
                     type="button"
                     onClick={() => setMathOpen((v) => !v)}
                     aria-expanded={mathOpen}
-                    className="w-full min-h-[46px] px-4 py-3 flex items-center justify-between gap-2 text-left text-[13px] font-bold text-[#F5F2E9] hover:text-[#D7ED91] cursor-pointer"
+                    className="w-full min-h-[44px] flex items-center justify-between gap-2 text-left text-[13px] font-bold text-[#F5F2E9] hover:text-[#D7ED91] cursor-pointer"
                   >
                     <span>How the math works (deterministic funnel &amp; loop equations)</span>
                     {mathOpen ? (
@@ -519,16 +677,16 @@ export function GrowthPlayground() {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
                         transition={{ duration: reduced ? 0 : 0.22, ease: EDITORIAL_EASE }}
-                        className="overflow-hidden border-t border-[#F5F2E9]/12"
+                        className="overflow-hidden"
                       >
-                        <div className="p-4 space-y-3 text-[12.5px] leading-relaxed text-[#C9D6CE]">
+                        <div className="pt-2 pb-1 space-y-3 text-[12.5px] leading-relaxed text-[#C9D6CE]">
                           <p>
                             Because <strong className="text-[#F5F2E9]">Activation (a)</strong> sits
                             upstream of M1 Retention, Referral generation, and Paid Conversion,
                             lifting Activation compounds across both direct visitors and the
                             referred visitors they invite.
                           </p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-data text-[11px] bg-[#173F35] p-3 rounded-[8px] border border-[#F5F2E9]/10">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-data text-[11px] bg-[#112F27] p-3 rounded-[8px] border border-[#F5F2E9]/12">
                             <div>Activated_direct = V × a</div>
                             <div>Referral_visitors = Activated_direct × k_ref</div>
                             <div>V_total = V + Referral_visitors</div>
@@ -540,15 +698,13 @@ export function GrowthPlayground() {
                               &lt; 0.95
                             </div>
                           </div>
-                          <div className="pt-1">
-                            <a
-                              href={assetUrl('case-studies/ai-subscription-paradox/#simulator')}
-                              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[8px] bg-[#D7ED91] text-[#20231F] font-bold text-[12px] hover:bg-[#F5D66E] transition-colors"
-                            >
-                              <span>Explore Real INR Unit Economics &amp; Margin Break-Even</span>
-                              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                            </a>
-                          </div>
+                          <a
+                            href={assetUrl('case-studies/ai-subscription-paradox/#simulator')}
+                            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[8px] bg-[#D7ED91] text-[#20231F] font-bold text-[12px] hover:bg-[#F5D66E] transition-colors"
+                          >
+                            <span>Explore Real INR Unit Economics &amp; Margin Break-Even</span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          </a>
                         </div>
                       </m.div>
                     )}

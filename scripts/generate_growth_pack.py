@@ -107,6 +107,41 @@ ANIMATIONS = {
         <path d="M32 36H64" stroke="#173F35" stroke-width="4" stroke-linecap="round"/>
         <circle class="p" cx="48" cy="56" r="4" fill="#D7ED91" stroke="#20231F" stroke-width="1.5"/>"""
     ),
+    "drafting-rail-pulse.svg": svg(
+        "0 0 360 32",
+        "Calibrated drafting rail pulse",
+        "@keyframes railPulse{0%{transform:translateX(0)}100%{transform:translateX(290px)}} @keyframes ringPing{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.65);opacity:.15}} .rp{animation:railPulse 5.2s ease-in-out infinite alternate} .pg{animation:ringPing 2.2s ease-in-out infinite;transform-origin:34px 16px}",
+        """<line x1="20" y1="16" x2="340" y2="16" stroke="#DAD4C4" stroke-width="1.75" stroke-linecap="round"/>
+        <path d="M34 12V20M92 12V20M150 12V20M208 12V20M266 12V20M324 12V20" stroke="#173F35" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="34" cy="16" r="4.5" fill="#173F35"/>
+        <circle cx="92" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="150" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="208" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="266" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <circle cx="324" cy="16" r="4.5" fill="#FAF8F2" stroke="#173F35" stroke-width="1.75"/>
+        <g class="rp"><circle class="pg" cx="34" cy="16" r="7" fill="#D7ED91"/><circle cx="34" cy="16" r="4.5" fill="#D7ED91" stroke="#173F35" stroke-width="1.75"/></g>"""
+    ),
+    "funnel-cascade-flow.svg": svg(
+        "0 0 240 120",
+        "Cascading conversion funnel flow",
+        "@keyframes fall{0%{transform:translateY(-8px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(86px);opacity:0}} .d1{animation:fall 3.2s linear infinite} .d2{animation:fall 3.2s linear 1.05s infinite} .d3{animation:fall 3.2s linear 2.1s infinite}",
+        """<rect x="10" y="10" width="220" height="100" rx="12" fill="#173F35" stroke="#20231F" stroke-width="1.75"/>
+        <path d="M28 24H212L186 48H54L28 24Z" fill="#DCECE2" fill-opacity="0.22" stroke="#D7ED91" stroke-width="1.25"/>
+        <path d="M54 50H186L164 74H76L54 50Z" fill="#D7ED91" fill-opacity="0.2" stroke="#D7ED91" stroke-width="1.25"/>
+        <path d="M76 76H164L148 98H92L76 76Z" fill="#F5D66E" fill-opacity="0.26" stroke="#F5D66E" stroke-width="1.25"/>
+        <circle class="d1" cx="98" cy="22" r="3.5" fill="#D7ED91"/>
+        <circle class="d2" cx="122" cy="22" r="3.5" fill="#FAF8F2"/>
+        <circle class="d3" cx="142" cy="22" r="3.5" fill="#F5D66E"/>"""
+    ),
+    "network-signal-edge.svg": svg(
+        "0 0 180 48",
+        "Network graph signal edge",
+        "@keyframes flow{0%{transform:translateX(0);opacity:0}18%,82%{opacity:1}100%{transform:translateX(124px);opacity:0}} @keyframes dash{to{stroke-dashoffset:-24}} .ln{stroke-dasharray:6 6;animation:dash 2.2s linear infinite} .sg{animation:flow 2.8s cubic-bezier(.33,1,.68,1) infinite}",
+        """<path class="ln" d="M28 24C68 8, 112 40, 152 24" stroke="#1D56B8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28" cy="24" r="7" fill="#E6EEF9" stroke="#1D56B8" stroke-width="1.75"/>
+        <circle cx="152" cy="24" r="7" fill="#1D56B8" stroke="#20231F" stroke-width="1.75"/>
+        <circle class="sg" cx="28" cy="24" r="4" fill="#D7ED91" stroke="#173F35" stroke-width="1.5"/>"""
+    ),
     "orbiting-data-points.svg": svg(
         "0 0 88 88",
         "Orbiting data points",
@@ -309,6 +344,9 @@ CHARACTERS = {
     "pip-pointing.svg": pip_svg("pointing", '<path d="M80 82H101M95 76L101 82L95 88" stroke="#1D56B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>', 3, 0, "#1D56B8"),
     "pip-celebrating.svg": pip_svg("celebrating", '<path d="M22 22L28 30M90 22L84 30" stroke="#C85A32" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="3" fill="#D7ED91" stroke="#20231F" stroke-width="1"/><circle cx="94" cy="18" r="3" fill="#F5D66E" stroke="#20231F" stroke-width="1"/>', 0, -2, "#D7ED91"),
     "pip-signoff.svg": pip_svg("signoff", '<rect x="14" y="76" width="22" height="18" rx="3" fill="#FAF8F2" stroke="#20231F" stroke-width="1.5"/><path d="M18 82H32M18 87H28" stroke="#173F35" stroke-width="1.5" stroke-linecap="round"/>', -1, 0, "#F1A58C"),
+    "pip-thinking.svg": pip_svg("thinking", '<circle cx="88" cy="26" r="2.5" fill="#1D56B8" opacity="0.55"/><circle cx="95" cy="19" r="3.5" fill="#1D56B8" opacity="0.78"/><circle cx="102" cy="11" r="4.5" fill="#F5D66E" stroke="#20231F" stroke-width="1.25"/><path d="M26 78L38 68" stroke="#20231F" stroke-width="2.2" stroke-linecap="round"/>', 1, -2, "#F5D66E"),
+    "pip-researching.svg": pip_svg("researching", '<rect x="14" y="76" width="20" height="22" rx="3" fill="#FAF8F2" stroke="#20231F" stroke-width="1.5"/><path d="M18 83H30M18 89H27" stroke="#1D56B8" stroke-width="1.5" stroke-linecap="round"/><circle cx="90" cy="68" r="9" fill="#E6EEF9" stroke="#1D56B8" stroke-width="2"/><path d="M96 75L104 83" stroke="#20231F" stroke-width="2.4" stroke-linecap="round"/>', 2, 1, "#1D56B8"),
+    "pip-experimenting.svg": pip_svg("experimenting", '<path d="M84 64H96L102 88C103 91 101 94 98 94H82C79 94 77 91 78 88L84 64Z" fill="#FAF8F2" stroke="#20231F" stroke-width="1.75" stroke-linejoin="round"/><path d="M81 82H99L100 88C101 90 99 92 97 92H83C81 92 79 90 80 88L81 82Z" fill="#D7ED91"/><path d="M86 58V64M94 58V64" stroke="#20231F" stroke-width="1.75" stroke-linecap="round"/><circle cx="88" cy="54" r="2.2" fill="#D7ED91" stroke="#173F35" stroke-width="1"/><circle cx="94" cy="49" r="1.8" fill="#F5D66E" stroke="#20231F" stroke-width="1"/>', 2, 0, "#D7ED91"),
 }
 
 def write_pack() -> None:
@@ -329,16 +367,16 @@ def write_pack() -> None:
     print(f"Generated {total} original SVG assets across 5 folders.")
 
     zip_path = os.path.join(ASSETS_ROOT, "growth-lab-animation-pack.zip")
-    readme = """# The Growth Lab Animation Pack (v1.0)
+    readme = """# The Growth Lab Animation Pack (v2.0 — Signature Edition)
 
 An original, lightweight, CSS-animated SVG asset pack created for **The Growth Lab** by Omprakash Rahangdale.
 
-## Included Directories
-- `animations/` — Growth arrow, bar chart, line graph, rocket, retention loop, conversion funnel, orbiting data points, checkmark, data particles.
-- `stickers/` — Sticky note, idea bubble, proposed spec stamp, margin check badge.
-- `icons/` — Experiment flask, analytics magnifier, floating lightbulb, user acquisition, target, cursor indicator.
-- `illustrations/` — Research desk scene, network effect map, A/B experiment bench.
-- `characters/` — **Pip** Growth Lab Desk Assistant (6 poses: welcome, observing, aha, pointing, celebrating, signoff).
+## Included Directories (34 Original SVGs)
+- `animations/` (12) — Growth arrow, bar chart, line graph, rocket, retention loop, conversion funnel, orbiting data points, checkmark, data particles, drafting rail pulse, funnel cascade flow, network signal edge.
+- `stickers/` (4) — Sticky note, idea bubble, proposed spec stamp, margin check badge.
+- `icons/` (6) — Experiment flask, analytics magnifier, floating lightbulb, user acquisition, target, cursor indicator.
+- `illustrations/` (3) — Research desk scene, network effect map, A/B experiment bench.
+- `characters/` (9) — **Pip** Growth Lab Desk Assistant (9 poses: welcome, observing, thinking, researching, pointing, experimenting, aha, celebrating, signoff).
 
 ## Usage & Accessibility
 - All SVGs embed pure CSS keyframes wrapped with `@media (prefers-reduced-motion: reduce)`.

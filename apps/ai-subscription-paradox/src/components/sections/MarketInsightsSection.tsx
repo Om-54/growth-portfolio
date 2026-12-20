@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowRight, Download, ExternalLink, FlaskConical, Trash2, Upload } from 'lucide-react';
 import { SectionHeader } from '../SectionHeader';
 import { CitationPopover } from '../CitationPopover';
@@ -126,7 +126,7 @@ export function MarketInsightsSection({
                         </span>
                       </div>
                       <div className="h-3.5 w-full rounded-full bg-[#EAE5D7] border border-[#20231F]/10 overflow-hidden">
-                        <motion.div
+                        <m.div
                           initial={reduced ? { width: `${band.percent}%` } : { width: 0 }}
                           whileInView={{ width: `${band.percent}%` }}
                           viewport={{ once: true, amount: 0.2 }}
@@ -288,7 +288,7 @@ export function MarketInsightsSection({
                     }`}
                   >
                     {isSelected && (
-                      <motion.span
+                      <m.span
                         layoutId="persona-tab-pill"
                         transition={{ duration: reduced ? 0 : 0.24, ease: EDITORIAL_EASE }}
                         className="absolute inset-0 bg-[#173F35] rounded-[10px]"
@@ -318,7 +318,7 @@ export function MarketInsightsSection({
               {/* Center 4 cols: Large Illustrated Student Character */}
               <div className="lg:col-span-4 flex flex-col items-center justify-center">
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={activeSeg.id}
                     initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 8 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -330,14 +330,14 @@ export function MarketInsightsSection({
                     <p className="font-editorial italic text-lg text-[#173F35] mt-1">
                       “{activeSeg.shortLabel}”
                     </p>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
 
               {/* Right 4 cols: Contextual Motivation, Friction & Opportunity */}
               <div className="lg:col-span-4">
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={activeSeg.id}
                     initial={reduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -375,7 +375,7 @@ export function MarketInsightsSection({
                         {activeSeg.monetizationApproach}
                       </p>
                     </div>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>
