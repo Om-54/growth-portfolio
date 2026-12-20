@@ -52,7 +52,13 @@ export interface ExperienceItem {
 
 export interface BuildAchievementItem {
   id: string;
-  category: 'Product Concept' | 'AI / Fintech Build' | 'National Hackathon' | 'Startup & Ideation';
+  category:
+    | 'Product Concept'
+    | 'Product Build · Pitch'
+    | 'AI / Fintech Build'
+    | 'AI / Compliance Build'
+    | 'National Hackathon'
+    | 'Startup & Ideation';
   title: string;
   subtitle: string;
   summary: string;
@@ -452,14 +458,14 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const BUILDS_AND_ACHIEVEMENTS: BuildAchievementItem[] = [
   {
     id: 'hiring-wallah',
-    category: 'Product Concept',
-    title: 'Hiring Wallah — Recruitment Tech Concept & GTM Case',
-    subtitle: 'Competitive Bottleneck Analysis + Live Pitch',
+    category: 'Product Build · Pitch',
+    title: 'Hiring Wallah — Autonomous Hiring Intelligence',
+    subtitle: 'Tech Team Build · MGI Ideathon & IIT Patna Showdown',
     summary:
-      'Audited Naukri.com, LinkedIn, and Apna to diagnose early-career recruitment friction—citing pitch-deck benchmark figures (36-day hiring cycle; 75%+ underqualified applicant noise; primary external sources not archived in repo)—and pitched a focused positioning, GTM, and revenue model live.',
-    tags: ['Market Sizing', 'Competitive Audit', 'GTM Strategy'],
-    linkUrl: '#case-studies',
-    linkLabel: 'View Case Summary ↓',
+      'Built with my tech team as the live platform behind both our MGI Ideathon (5th rank, 75+ teams) and IIT Patna Startup Showdown (Finalist) entries. Diagnoses early-career recruitment friction—citing pitch-deck benchmark figures (36-day hiring cycle; 75%+ underqualified applicant noise; primary external sources not archived in repo)—with positioning, GTM, and monetization logic.',
+    tags: ['Live Team Build', 'Competitive Audit', 'GTM Strategy'],
+    linkUrl: 'https://hiring-wallah-sih1632.vercel.app/',
+    linkLabel: 'Open Hiring Wallah Live',
   },
   {
     id: 'muleguard',
@@ -476,37 +482,45 @@ export const BUILDS_AND_ACHIEVEMENTS: BuildAchievementItem[] = [
     id: 'sih-2025',
     category: 'National Hackathon',
     title: 'Smart India Hackathon 2025 — National Finalist',
-    subtitle: 'Team SpiritX · Research, Solution Design & Wireframing',
+    subtitle: 'Team SpiritX · PowerGrid Platform Build & Wireframing',
     summary:
-      'Advanced to the National Finals of SIH 2025 with Team SpiritX, contributing to problem research, structured solution framing, and product wireframing under national evaluation criteria.',
-    tags: ['National Finalist', 'Wireframing', 'User Research'],
+      'Advanced to the National Finals of SIH 2025 with Team SpiritX, contributing to problem research, solution design, and product wireframing alongside the live SIH PowerGrid platform.',
+    tags: ['National Finalist', 'Live Platform', 'User Research'],
+    linkUrl: 'https://sih-powergrid.vercel.app/',
+    linkLabel: 'Open SIH PowerGrid Live',
   },
   {
     id: 'iit-patna',
     category: 'Startup & Ideation',
     title: 'IIT Patna Startup Showdown — Finalist',
-    subtitle: 'Startup Pitching & Business Model Evaluation',
+    subtitle: 'Hiring Wallah · Live Platform & Business Model Pitch',
     summary:
-      'Reached the finalist stage at IIT Patna Startup Showdown by pitching problem-solution fit, distribution wedge, and unit-economics structure.',
-    tags: ['Startup Pitch', 'Business Model'],
+      'Reached the finalist stage at IIT Patna Startup Showdown pitching Hiring Wallah—combining our live team-built platform with problem-solution fit, distribution wedge, and unit-economics logic.',
+    tags: ['Startup Pitch', 'Hiring Wallah', 'Business Model'],
+    linkUrl: 'https://hiring-wallah-sih1632.vercel.app/',
+    linkLabel: 'View Hiring Wallah',
   },
   {
     id: 'mgi-ideathon',
     category: 'Startup & Ideation',
     title: 'MGI Ideathon — 5th Rank Among 75+ Teams',
-    subtitle: 'Collegiate Product Ideation',
+    subtitle: 'Hiring Wallah · Collegiate Product Ideation',
     summary:
-      'Placed 5th out of 75+ competing collegiate teams for structured user-problem articulation and practical product solution framing.',
-    tags: ['Top 5 / 75+ Teams', 'Product Framing'],
+      'Placed 5th out of 75+ competing collegiate teams pitching the Hiring Wallah concept for structured user-problem articulation and practical product solution framing.',
+    tags: ['Top 5 / 75+ Teams', 'Hiring Wallah', 'Product Framing'],
+    linkUrl: 'https://hiring-wallah-sih1632.vercel.app/',
+    linkLabel: 'View Hiring Wallah',
   },
   {
     id: 'capgemini-agentifai',
-    category: 'AI / Fintech Build',
+    category: 'AI / Compliance Build',
     title: 'Capgemini AgentifAI Buildathon 2026 — Deep Dive Round',
-    subtitle: 'AI Agent Team Build',
+    subtitle: 'ComplyLens · Team AI Compliance Platform',
     summary:
-      'Qualified for the Deep Dive Round in the Capgemini AgentifAI Buildathon 2026 designing multi-step AI agent workflows.',
-    tags: ['AI Workflows', 'Agent Design'],
+      'Qualified for the Deep Dive Round in the Capgemini AgentifAI Buildathon 2026 building ComplyLens, a team-built AI compliance platform exploring multi-step agent workflows.',
+    tags: ['ComplyLens', 'AI Compliance', 'Team Build'],
+    linkUrl: 'https://complylens-hosted.vercel.app/',
+    linkLabel: 'Open ComplyLens Live',
   },
 ];
 
@@ -757,10 +771,10 @@ export const EXPERIENCE_ARCS: Record<string, ExperienceArc> = {
   },
   'hiring-wallah': {
     id: 'hiring-wallah',
-    badge: 'CONCEPT · PITCH',
+    badge: 'TEAM BUILD · LIVE',
     context: 'Early-career hiring fatigue across Naukri, LinkedIn, and Apna.',
-    contribution: 'Competitive benchmarking, two-sided GTM sequencing, monetization logic, and live pitch delivery.',
-    output: 'Structured GTM pitch citing deck benchmarks (36-day cycle; 75%+ noise — sources unarchived).',
+    contribution: 'Tech-team platform build (Hiring Wallah), competitive benchmarking, two-sided GTM, and live pitch for MGI Ideathon & IIT Patna Showdown.',
+    output: 'Live Vercel platform (hiring-wallah-sih1632.vercel.app); pitch cites deck benchmarks (36-day cycle; 75%+ noise — sources unarchived).',
     learning: 'In two-sided marketplaces, improving supply signal quality beats pouring more applicants into a noisy funnel.',
   },
   muleguard: {
@@ -773,34 +787,34 @@ export const EXPERIENCE_ARCS: Record<string, ExperienceArc> = {
   },
   'sih-2025': {
     id: 'sih-2025',
-    badge: 'TEAM · SPIRITX',
+    badge: 'TEAM · SPIRITX · LIVE',
     context: 'National-level engineering hackathon evaluated on feasibility and solution criteria.',
     contribution: 'Contributed to problem research, solution design, and product wireframing inside Team SpiritX.',
-    output: 'National Finalist recognition (SIH 2025).',
+    output: 'National Finalist (SIH 2025) + live PowerGrid platform (sih-powergrid.vercel.app).',
     learning: 'Early problem scoping and clear user flows save more iteration time than late-stage polish.',
   },
   'iit-patna': {
     id: 'iit-patna',
-    badge: 'PITCH FINALIST',
+    badge: 'TEAM · HIRING WALLAH',
     context: 'Collegiate startup pitch and business-model evaluation competition.',
-    contribution: 'Structured and pitched problem-solution fit, distribution wedge, and unit-economics logic.',
-    output: 'Finalist stage at IIT Patna Startup Showdown.',
+    contribution: 'Pitched our team-built Hiring Wallah idea—problem-solution fit, distribution wedge, and unit-economics logic.',
+    output: 'Finalist stage at IIT Patna Startup Showdown (live: hiring-wallah-sih1632.vercel.app).',
     learning: 'Evaluators test distribution economics quickly—forcing assumptions out of prose into concrete unit logic.',
   },
   'mgi-ideathon': {
     id: 'mgi-ideathon',
-    badge: 'TEAM',
+    badge: 'TEAM · HIRING WALLAH',
     context: 'Collegiate product ideation competition with 75+ participating teams.',
-    contribution: 'Framed the user problem and practical solution scope within the competing team.',
-    output: '5th rank overall among 75+ teams.',
+    contribution: 'Framed the Hiring Wallah user problem and practical solution scope within the competing team.',
+    output: '5th rank overall among 75+ teams (live: hiring-wallah-sih1632.vercel.app).',
     learning: 'Narrow, observable user problems consistently beat broad feature wishlists.',
   },
   'capgemini-agentifai': {
     id: 'capgemini-agentifai',
-    badge: 'TEAM',
-    context: 'Applied AI agent workflow buildathon.',
-    contribution: 'Collaborated on designing multi-step AI agent workflows inside the competing team.',
-    output: 'Qualified for the Deep Dive Round (2026).',
+    badge: 'TEAM · COMPLYLENS · LIVE',
+    context: 'Applied AI agent compliance buildathon.',
+    contribution: 'Collaborated with my team to build ComplyLens, an AI compliance platform using multi-step agent workflows.',
+    output: 'Deep Dive Round qualifier (2026) + live deployment (complylens-hosted.vercel.app).',
     learning: 'Chaining AI steps introduces latency and reliability trade-offs that directly shape UX friction and trust.',
   },
 };

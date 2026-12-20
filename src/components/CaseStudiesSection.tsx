@@ -470,7 +470,7 @@ export function CaseStudiesSection() {
                       <span>PRODUCT CONCEPT · HIRING-TECH</span>
                     </span>
                     <span className="font-data text-[11px] px-2.5 py-0.5 rounded-[5px] bg-[#DCD5F3] text-[#3B2B6E] font-semibold">
-                      Competitive Analysis + Live GTM Pitch
+                      Tech Team Build · MGI Ideathon (5th) &amp; IIT Patna Finalist
                     </span>
                   </div>
 
@@ -479,10 +479,23 @@ export function CaseStudiesSection() {
                   </h3>
 
                   <p className="mt-2 text-[14px] leading-relaxed text-[#565A52] max-w-3xl">
-                    Conducted structured competitive benchmarking across Naukri.com, LinkedIn, and
-                    Apna around employer screening fatigue and slow hiring turnaround—packaging
+                    Built with my tech team as the live platform behind both our MGI Ideathon and
+                    IIT Patna Startup Showdown entries. Benchmarked Naukri.com, LinkedIn, and Apna
+                    around employer screening fatigue and slow hiring turnaround—packaging
                     positioning, two-sided GTM sequencing, and monetization logic into a live pitch.
                   </p>
+
+                  <div className="mt-4">
+                    <a
+                      href="https://hiring-wallah-sih1632.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[8px] bg-[#173F35] text-[#F5F2E9] text-[12.5px] font-bold hover:bg-[#112F27] transition-colors"
+                    >
+                      <span>Open Hiring Wallah Live</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#D7ED91]" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5">
