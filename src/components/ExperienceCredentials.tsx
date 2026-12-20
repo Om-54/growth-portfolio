@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
-import { ArrowUpRight, Award, Briefcase, Cpu, Eye, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, Cpu, Eye, FileText, ShieldCheck } from 'lucide-react';
 import {
   BUILDS_AND_ACHIEVEMENTS,
+  CANDIDATE_PROFILE,
   EXPERIENCES,
   EXPERIENCE_ARCS,
   VERIFIED_CREDENTIALS,
@@ -199,7 +200,7 @@ export function ExperienceCredentials() {
                         </p>
 
                         {exp.credentialIds && exp.credentialIds.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex flex-wrap items-center gap-3">
                             {exp.credentialIds.map((cid) => {
                               const cred = VERIFIED_CREDENTIALS.find((c) => c.id === cid);
                               if (!cred) return null;
@@ -208,10 +209,19 @@ export function ExperienceCredentials() {
                                   key={cid}
                                   type="button"
                                   onClick={() => openCredentialById(cid)}
-                                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-[8px] bg-[#DCECE2] border border-[#173F35]/25 text-[12px] font-bold text-[#173F35] hover:bg-[#D7ED91] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-2.5 min-h-[44px] pr-3.5 pl-1.5 py-1.5 rounded-[8px] bg-[#DCECE2] border border-[#173F35]/25 text-[12px] font-bold text-[#173F35] hover:bg-[#D7ED91] transition-colors cursor-pointer"
                                 >
-                                  <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                  <span>Inspect {cred.title}</span>
+                                  <img
+                                    src={assetUrl(cred.thumbPath)}
+                                    alt={cred.title}
+                                    width={32}
+                                    height={44}
+                                    className="w-8 h-11 object-contain rounded-[4px] bg-[#FAF8F2] border border-[#173F35]/20 shrink-0"
+                                  />
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                    <span>Inspect {cred.title}</span>
+                                  </span>
                                 </button>
                               );
                             })}
@@ -222,6 +232,7 @@ export function ExperienceCredentials() {
                     </div>
                   ))}
                 </div>
+
               </div>
             )}
 
@@ -312,7 +323,7 @@ export function ExperienceCredentials() {
                   <span>C. Verified Credentials (Click to Inspect Full Document)</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {VERIFIED_CREDENTIALS.map((cred) => (
                     <article
                       key={cred.id}
@@ -354,6 +365,36 @@ export function ExperienceCredentials() {
                       </button>
                     </article>
                   ))}
+                </div>
+
+                {/* Visible Resume PDF Preview */}
+                <div className="mt-8 specimen-card p-5 bg-[#FAF8F2]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#DAD4C4]">
+                    <div className="flex items-center gap-2 font-data text-[11px] font-bold uppercase tracking-[0.05em] text-[#173F35]">
+                      <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Updated Resume Preview (1-Page PDF · Apr–Oct 2025)</span>
+                    </div>
+                    <a
+                      href={assetUrl(CANDIDATE_PROFILE.resumePath)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-[8px] bg-[#173F35] text-[#F5F2E9] text-[12px] font-bold hover:bg-[#112F27] transition-colors"
+                    >
+                      <span>Open / Download Full PDF</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#D7ED91]" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="mt-4 hidden sm:block rounded-[10px] border border-[#DAD4C4] overflow-hidden bg-[#EBE6D7]">
+                    <iframe
+                      src={assetUrl(CANDIDATE_PROFILE.resumePath)}
+                      title="Omprakash Rahangdale Resume PDF"
+                      loading="lazy"
+                      className="w-full h-[540px] block bg-white"
+                    />
+                  </div>
+                  <p className="sm:hidden mt-3 text-[13px] text-[#565A52]">
+                    Tap &ldquo;Open / Download Full PDF&rdquo; above to view the full 1-page resume on mobile.
+                  </p>
                 </div>
               </div>
             )}

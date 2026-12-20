@@ -449,7 +449,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Packaged incubator storytelling natively per channel using Adobe Premiere Pro, CapCut, Photoshop, and Canva.',
     ],
     epistemicNote:
-      'Experience Letter details (1 Apr 2025 – 31 Oct 2025, Deepak Menaria) updated per candidate; scan skipped in gallery on request. 120+ videos / 50+ creatives represent reported campaign deliverables.',
+      'Internship Letter: 1 Apr 2025 – 31 Oct 2025 (dated 3 Nov 2025, Deepak Menaria, Founder & CEO). Click "Inspect Letter of Appreciation" below to view the S11 letter scan.',
     logoPath: 'assets/lemon-ideas/lemon-ideas-logo-sm.webp',
     credentialIds: ['lemon-appreciation'],
   },
